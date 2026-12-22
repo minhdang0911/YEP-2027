@@ -58,7 +58,7 @@ export default function CheckinPage() {
       const img = new Image();
       img.decoding = "async";
       img.src = src;
-      img.decode?.().catch(() => {});
+      img.decode?.().catch(() => { });
     });
   }, [coverImage, table]);
 
@@ -69,7 +69,7 @@ export default function CheckinPage() {
 
     const tryPlay = () => {
       const p = audio.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      if (p && typeof p.catch === "function") p.catch(() => { });
     };
 
     tryPlay();
@@ -96,13 +96,13 @@ export default function CheckinPage() {
 
   const ensureAudio = () => {
     if (audioRef.current?.paused) {
-      audioRef.current.play().catch(() => {});
+      audioRef.current.play().catch(() => { });
     }
   };
 
   return (
     <div style={{ position: "relative", width: "100vw", height: "100dvh", overflow: "hidden", background: "#071024" }}>
-      <audio ref={audioRef} src="/media/music.mp3" autoPlay loop preload="auto" />
+      <audio ref={audioRef} src="/media/musicc.mp3" autoPlay loop preload="auto" />
 
       {phase === "envelope" && (
         <EnvelopeHero

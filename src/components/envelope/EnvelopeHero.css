@@ -1,0 +1,207 @@
+.hero-invite-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  background: #060e20;
+}
+
+.hero-invite-card-frame {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0d214f;
+}
+
+.hero-frame-picture,
+.hero-frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-content-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: max(42px, 6dvh) 20px max(72px, 10dvh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.5dvh, 34px);
+}
+
+@media (orientation: portrait) {
+  .hero-content-layer {
+    justify-content: flex-start;
+    padding-top: max(68px, 9dvh);
+  }
+}
+
+.hero-header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.hero-event-tag {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-size: clamp(22px, 5.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: #f8fafc;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-guest-script {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(40px, 9.5vw, 52px);
+  font-weight: 700;
+  color: #f7d996;
+  line-height: 1.15;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+}
+
+.hero-ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 170px;
+  margin: 2px 0;
+}
+
+.hero-ornament-line span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cda06e, transparent);
+}
+
+.hero-ornament-line i {
+  font-style: normal;
+  font-size: 11px;
+  color: #fde047;
+}
+
+.hero-animated-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: clamp(26px, 6.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(253, 224, 71, 0.35);
+}
+
+.date-char {
+  display: inline-block;
+  animation: dateShimmer 3.2s ease-in-out infinite;
+}
+
+.date-char:nth-child(even) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dateShimmer {
+  0%, 100% { color: #ffffff; text-shadow: 0 2px 10px rgba(253, 224, 71, 0.25); }
+  50% { color: #fde68a; text-shadow: 0 0 16px rgba(253, 224, 71, 0.75); }
+}
+
+.hero-venue {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+
+.envelope-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin-top: clamp(4px, 1.5dvh, 14px);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tap-hint {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #fde68a;
+  margin-bottom: 14px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  animation: tapBob 1.9s ease-in-out infinite;
+}
+
+@keyframes tapBob {
+  0%, 100% { opacity: 0.75; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+.luxury-envelope {
+  position: relative;
+  width: min(440px, 86vw);
+  height: min(290px, 57vw);
+  perspective: 1400px;
+}
+
+.env-back-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 12px;
+  background: linear-gradient(170deg, #16306b 0%, #0b1b42 100%);
+  border: 1.5px solid #cda06e;
+  box-shadow: 0 26px 55px rgba(3, 8, 22, 0.78);
+}
+
+.env-flap-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 59%;
+  transform-origin: top center;
+  z-index: 4;
+  backface-visibility: visible;
+  pointer-events: none;
+}
+
+.env-front-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-svg-full {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

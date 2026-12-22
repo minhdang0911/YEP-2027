@@ -1,0 +1,65 @@
+.env-card {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 8%;
+  height: 92%;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f9f1e1 100%);
+  border: 1.5px solid #cda06e;
+  box-shadow: 0 14px 36px rgba(4, 10, 26, 0.48);
+  padding: 8px;
+  z-index: 2;
+}
+
+.env-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(205, 160, 110, 0.55);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.card-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #cda06e;
+  border-style: solid;
+}
+.card-corner.tl { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
+.card-corner.tr { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
+.card-corner.bl { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; }
+.card-corner.br { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
+
+.card-org-logo { margin-bottom: 2px; }
+.card-org { font-family: "Cormorant Garamond", serif; font-size: 13.5px; font-weight: 700; letter-spacing: 2px; color: #8b6533; }
+.card-divider { width: 50%; height: 1px; background: linear-gradient(90deg, transparent, #cda06e, transparent); }
+.card-kicker { font-family: "Cormorant Garamond", serif; font-size: 12px; font-weight: 700; letter-spacing: 2.2px; color: #0f2454; margin-top: 2px; }
+.card-name { font-family: "Dancing Script", cursive; font-size: 32px; font-weight: 700; color: #a6783a; line-height: 1.15; }
+.card-meta { font-size: 10.5px; color: #64748b; font-weight: 600; }
+.card-table-badge { margin-top: 3px; padding: 4px 16px; border-radius: 999px; background: #0f2454; color: #fde047; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; }
+
+.env-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f8fafc 75%, #e2e8f0 100%);
+  border: 2.5px solid #cda06e;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), inset 0 0 8px rgba(205, 160, 110, 0.35);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}

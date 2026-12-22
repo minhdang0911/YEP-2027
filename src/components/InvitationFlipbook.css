@@ -1,0 +1,17 @@
+.book-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1800px;
+  touch-action: pan-y;
+  user-select: none;
+  background: #071024;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+.book-page-sheet {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}

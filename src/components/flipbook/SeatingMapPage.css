@@ -1,0 +1,191 @@
+/* ================= MÀN HÌNH LED SÂN KHẤU ================= */
+.stage-led-overlay {
+  position: absolute;
+  left: 36.71%;
+  top: 4.44%;
+  width: 23.2%;
+  height: 16.93%;
+  z-index: 4;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(245, 212, 135, 0.42);
+  pointer-events: none;
+}
+
+.led-svg { width: 100%; height: 100%; display: block; }
+
+@media (orientation: portrait) {
+  .stage-led-overlay { left: 38.65%; top: 4.63%; width: 23.18%; height: 16.67%; }
+}
+
+/* ================= HIỆU ỨNG HÀO QUANG VIỀN NGOÀI BÀN KM / KA ================= */
+.table-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  --tx: 57.23%;
+  --ty: 46.02%;
+}
+
+.table-fx-layer.table-ka { --tx: 57.02%; --ty: 72.33%; }
+
+@media (orientation: portrait) {
+  .table-fx-layer.table-km { --tx: 59.14%; --ty: 45.99%; }
+  .table-fx-layer.table-ka { --tx: 58.91%; --ty: 72.39%; }
+}
+
+.table-halo-beacon {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  width: 19%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.halo-top-wash {
+  position: absolute;
+  left: 50%;
+  top: -65%;
+  width: 110%;
+  height: 155%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 55% 75% at 50% 62%,
+    rgba(254, 240, 138, 0.32) 0%,
+    rgba(251, 191, 36, 0.14) 48%,
+    transparent 78%
+  );
+  filter: blur(14px);
+  animation: washPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes washPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.halo-outer-aura {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 32%,
+    rgba(254, 240, 138, 0.45) 47%,
+    rgba(245, 158, 11, 0.28) 62%,
+    transparent 78%
+  );
+  animation: glowBreathe 2.6s ease-in-out infinite;
+}
+
+@keyframes glowBreathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.halo-comet-ring {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 50deg,
+    rgba(254, 240, 138, 0.9) 85deg,
+    rgba(255, 255, 255, 0.95) 95deg,
+    transparent 130deg 230deg,
+    rgba(251, 191, 36, 0.85) 265deg,
+    rgba(255, 255, 255, 0.9) 275deg,
+    transparent 310deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 0% 56%, #000 60% 63%, transparent 67% 100%);
+  mask-image: radial-gradient(circle, transparent 0% 56%, #000 60% 63%, transparent 67% 100%);
+  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.9));
+  animation: cometSpin 5.5s linear infinite;
+}
+
+@keyframes cometSpin {
+  to { transform: rotate(360deg); }
+}
+
+.halo-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.9);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.8);
+  animation: ringExpand 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.halo-ring.delay { animation-delay: 1.4s; }
+
+@keyframes ringExpand {
+  0% { transform: scale(0.76); opacity: 0.92; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.halo-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fde047 65%, transparent 100%);
+  box-shadow: 0 0 8px #fde047;
+  animation: moteFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes moteFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(4px) scale(0.6); opacity: 0.25; }
+  50% { transform: translate(-50%, -50%) translateY(-10px) scale(1.25); opacity: 1; }
+}
+
+/* ================= TÊN KHÁCH TOP-LEFT & CHỈ DẪN LẬT TRANG ================= */
+.stage-guest-greeting {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #fffdf8;
+  border: 1px solid #c89d54;
+  box-shadow: 0 4px 14px rgba(8, 20, 52, 0.22);
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+
+.sgg-kicker { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #8b6533; white-space: nowrap; }
+.sgg-name { font-family: "Dancing Script", cursive; font-size: 18px; font-weight: 700; color: #0e1e44; line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sgg-table { padding-left: 8px; border-left: 1px solid #dfd7c8; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #0e1e44; white-space: nowrap; }
+
+@media (orientation: portrait) {
+  .stage-guest-greeting { left: 12px; top: 12px; padding: 4px 10px; gap: 6px; max-width: calc(100vw - 24px); }
+  .sgg-kicker { font-size: 8.5px; }
+  .sgg-name { font-size: 16px; }
+  .sgg-table { font-size: 9.5px; padding-left: 6px; }
+}
+
+.map-edge-cue {
+  position: fixed;
+  bottom: 18px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 22, 52, 0.72);
+  border: 1px solid rgba(243, 210, 133, 0.4);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.map-edge-cue:hover { background: rgba(14, 30, 68, 0.92); transform: translateY(-2px); }
+.map-edge-cue.left { left: 18px; }
+.map-edge-cue.right { right: 18px; }

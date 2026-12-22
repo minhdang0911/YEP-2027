@@ -1,0 +1,40 @@
+.qr-output-col {
+  padding: 28px 0 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+@media (max-width: 760px) {
+  .qr-output-col {
+    padding: 28px 0 12px;
+  }
+}
+
+.qr-canvas-box {
+  padding: 16px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.qr-summary {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qr-summary-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #09090b;
+}
+
+.qr-summary-table {
+  font-size: 13px;
+  color: #71717a;
+  font-weight: 500;
+}

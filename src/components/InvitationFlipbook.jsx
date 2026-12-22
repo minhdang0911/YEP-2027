@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { preloadImages } from "../utils/imagePreload";
+import map01 from "../assets/map-01-desktop.webp";
+import map02 from "../assets/map-02-desktop.webp";
+import mobileMap01 from "../assets/map-01-mobile.webp";
+import mobileMap02 from "../assets/map-02-mobile.webp";
+import ledYepBg from "../assets/led-yep-2027.webp";
+import ikyLogo from "../assets/iky-logo-transparent.png";
 import CoverPage from "./flipbook/CoverPage";
 import SeatingMapPage from "./flipbook/SeatingMapPage";
 import BackCoverPage from "./flipbook/BackCoverPage";
@@ -15,9 +22,21 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
   const isFlippingRef = useRef(false);
   const dragRef = useRef({ active: false, startX: 0, startY: 0, lastDx: 0, lockedHorizontal: null });
 
+  const ensurePageReady = (idx) => {
+    if (idx === 0) return preloadImages([coverImage]);
+    if (idx === 1) {
+      const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+      const mapSrc = table === "KA" ? (isPortrait ? mobileMap02 : map02) : isPortrait ? mobileMap01 : map01;
+      return preloadImages([mapSrc, ledYepBg, ikyLogo]);
+    }
+    return Promise.resolve();
+  };
+
   const completeFlipTo = (nextIdx, dir) => {
     isFlippingRef.current = true;
     setIsFlipping(true);
+    const readyPromise = ensurePageReady(nextIdx);
+
     gsap.to(pageRef.current, {
       rotateY: dir > 0 ? -90 : 90,
       opacity: 0.25,
@@ -25,7 +44,8 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
       transformOrigin: dir > 0 ? "left center" : "right center",
       duration: 0.28,
       ease: "power2.in",
-      onComplete: () => {
+      onComplete: async () => {
+        await readyPromise;
         setPageIdx(nextIdx);
         gsap.fromTo(
           pageRef.current,
@@ -36,6 +56,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
             scale: 1,
             duration: 0.38,
             ease: "power2.out",
+            clearProps: "transform",
             onComplete: () => {
               isFlippingRef.current = false;
               setIsFlipping(false);
@@ -104,7 +125,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
     if (d.lastDx < -48 && pageIdx < 2) completeFlipTo(pageIdx + 1, 1);
     else if (d.lastDx > 48 && pageIdx > 0) completeFlipTo(pageIdx - 1, -1);
     else if (pageRef.current) {
-      gsap.to(pageRef.current, { rotateY: 0, scale: 1, opacity: 1, duration: 0.28, ease: "power2.out" });
+      gsap.to(pageRef.current, { rotateY: 0, scale: 1, opacity: 1, duration: 0.28, ease: "power2.out", clearProps: "transform" });
     }
   };
 

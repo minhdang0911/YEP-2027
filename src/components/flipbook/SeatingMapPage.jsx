@@ -36,6 +36,8 @@ export default function SeatingMapPage({ table, guestGreeting, onPrev, onNext })
             src={desktopMapSrc}
             alt={`Sơ đồ chỗ ngồi Tất Niên 2026 - Bàn ${table}`}
             className="map-image"
+            decoding="sync"
+            loading="eager"
             draggable={false}
           />
         </picture>

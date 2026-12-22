@@ -16,6 +16,8 @@ export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onN
             src={coverImage}
             alt={`Thiệp mời ${guestGreeting} - Bàn ${table}`}
             className="standalone-cover-img"
+            decoding="sync"
+            loading="eager"
             draggable={false}
           />
 

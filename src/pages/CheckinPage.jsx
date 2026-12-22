@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { findGuestById } from "../data/guests";
+import { preloadImages } from "../utils/imagePreload";
 import EnvelopeHero from "../components/envelope/EnvelopeHero";
 import InvitationFlipbook from "../components/InvitationFlipbook";
 import map01 from "../assets/map-01-desktop.webp";
@@ -8,6 +9,8 @@ import map02 from "../assets/map-02-desktop.webp";
 import mobileMap01 from "../assets/map-01-mobile.webp";
 import mobileMap02 from "../assets/map-02-mobile.webp";
 import ledYepBg from "../assets/led-yep-2027.webp";
+import ikyLogo from "../assets/iky-logo-transparent.png";
+import heroTetDesktop from "../assets/hero-tet-desktop.webp";
 import bgTetWebp from "../assets/bg-tet-2027.webp";
 
 export default function CheckinPage() {

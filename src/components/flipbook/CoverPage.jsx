@@ -1,13 +1,9 @@
 import { QRCodeCanvas } from "qrcode.react";
-import coverKM from "../../assets/cover-km.jpg";
-import coverKA from "../../assets/cover-ka.jpg";
-import heroTetDesktop from "../../assets/hero-tet-desktop.jpg";
-import bgTetGif from "../../assets/bg-tet-2027.gif";
+import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
+import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StylizedArrow from "./StylizedArrow";
 
-export default function CoverPage({ table, qrUrl, onNext }) {
-  const coverSrc = table === "KA" ? coverKA : coverKM;
-
+export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onNext }) {
   return (
     <div className="standalone-cover-stage">
       <img src={heroTetDesktop} alt="" className="stage-ambient-img" aria-hidden="true" />
@@ -17,11 +13,12 @@ export default function CoverPage({ table, qrUrl, onNext }) {
       <div className="card-with-cue">
         <div className="standalone-cover-card">
           <img
-            src={coverSrc}
-            alt={`Thiệp mời Bàn ${table}`}
+            src={coverImage}
+            alt={`Thiệp mời ${guestGreeting} - Bàn ${table}`}
             className="standalone-cover-img"
             draggable={false}
           />
+
           <div className="cover-qr-slot">
             <QRCodeCanvas
               value={qrUrl}

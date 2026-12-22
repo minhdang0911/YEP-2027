@@ -1,35 +1,45 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Link } from "react-router-dom";
+import { GUEST_LIST } from "../data/guests";
+import GuestSelect from "../components/create/GuestSelect";
 import QrPreviewPanel from "../components/create/QrPreviewPanel";
 import "./CreatePage.css";
 import "./CreateControls.css";
 
-const HONORIFICS = ["Anh", "Chị", "Anh/Chị", "Quý đối tác", "Quý khách"];
 const TABLES = [
   { code: "KA", label: "Công ty Kiến An" },
   { code: "KM", label: "Khách mời" },
 ];
 
 export default function CreatePage() {
-  const [honorific, setHonorific] = useState("Anh");
-  const [name, setName] = useState("Hoàng Xuân Phi");
-  const [table, setTable] = useState("KA");
+  const [guestId, setGuestId] = useState(GUEST_LIST[0].id);
+  const [table, setTable] = useState(GUEST_LIST[0].defaultTable);
   const [copied, setCopied] = useState(false);
 
   const qrRef = useRef(null);
 
   useEffect(() => {
-    document.title = "Tạo QR Thiệp Mời - Tất Niên 2027 iKY";
+    document.title = "Tạo QR Thiệp Mời - Tất Niên 2026 iKY";
   }, []);
+
+  const selectedGuest = useMemo(
+    () => GUEST_LIST.find((g) => g.id === guestId) || GUEST_LIST[0],
+    [guestId]
+  );
+
+  const handleGuestChange = (nextId) => {
+    setGuestId(nextId);
+    const found = GUEST_LIST.find((g) => g.id === nextId);
+    if (found) setTable(found.defaultTable);
+  };
 
   const checkinPath = useMemo(() => {
     const params = new URLSearchParams();
+    params.set("guest", selectedGuest.id);
     params.set("table", table);
-    if (honorific.trim()) params.set("title", honorific.trim());
-    if (name.trim()) params.set("name", name.trim());
     return `/checkin?${params.toString()}`;
-  }, [table, honorific, name]);
+  }, [selectedGuest.id, table]);
 
   const fullUrl = useMemo(() => {
     if (typeof window === "undefined") return checkinPath;
@@ -50,14 +60,10 @@ export default function CreatePage() {
     const canvas = qrRef.current?.querySelector("canvas");
     if (!canvas) return;
     const link = document.createElement("a");
-    const safeName = (name.trim() || "Khach").replace(/\s+/g, "-");
-    link.download = `QR-${table}-${safeName}.png`;
+    link.download = `QR-${table}-${selectedGuest.id}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
-
-  const guestDisplay =
-    [honorific.trim(), name.trim()].filter(Boolean).join(" ") || "Quý khách";
 
   return (
     <div className="qr-page">
@@ -65,39 +71,20 @@ export default function CreatePage() {
         <header className="qr-header">
           <div className="qr-header-left">
             <h1 className="qr-title">Tạo QR Thiệp Mời</h1>
-            <span className="qr-event-meta">Tất Niên 2027 · 20/01/2027 · Tấm Palace</span>
+            <span className="qr-event-meta">Tất Niên 2026 · 20/01/2027 · Tấm Palace</span>
           </div>
         </header>
 
         <div className="qr-grid">
           <section className="qr-form-col">
             <div className="qr-field">
-              <label className="qr-label">Xưng hô</label>
-              <div className="segmented-bar" role="group" aria-label="Xưng hô">
-                {HONORIFICS.map((h) => (
-                  <button
-                    key={h}
-                    type="button"
-                    onClick={() => setHonorific(h)}
-                    className={`seg-btn ${honorific === h ? "active" : ""}`}
-                  >
-                    {h}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="qr-field">
-              <label className="qr-label" htmlFor="guest-name">
-                Tên khách mời
+              <label className="qr-label" htmlFor="guest-select">
+                Khách mời / Đối tác ({GUEST_LIST.length})
               </label>
-              <input
-                id="guest-name"
-                type="text"
-                className="qr-input"
-                placeholder="VD: Nguyễn Văn A hoặc Công ty Kiến An"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+              <GuestSelect
+                guests={GUEST_LIST}
+                value={guestId}
+                onChange={handleGuestChange}
               />
             </div>
 
@@ -140,7 +127,7 @@ export default function CreatePage() {
           <QrPreviewPanel
             qrRef={qrRef}
             fullUrl={fullUrl}
-            guestDisplay={guestDisplay}
+            guestDisplay={selectedGuest.greeting}
             table={table}
             onDownload={downloadQR}
           />

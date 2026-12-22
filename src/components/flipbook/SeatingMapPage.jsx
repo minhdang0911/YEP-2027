@@ -1,8 +1,8 @@
-import map01 from "../../sơ đồ chỗ ngồi tất niên-01 (2).jpg";
-import map02 from "../../sơ đồ chỗ ngồi tất niên-02.jpg";
-import mobileMap01 from "../../assets/map-01-mobile.jpg";
-import mobileMap02 from "../../assets/map-02-mobile.jpg";
-import bgTetGif from "../../assets/bg-tet-2027.gif";
+import map01 from "../../assets/map-01-desktop.webp";
+import map02 from "../../assets/map-02-desktop.webp";
+import mobileMap01 from "../../assets/map-01-mobile.webp";
+import mobileMap02 from "../../assets/map-02-mobile.webp";
+import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StageLedScreen from "./StageLedScreen";
 import TableHaloOverlay from "./TableHaloOverlay";
 import StylizedArrow from "./StylizedArrow";
@@ -34,7 +34,7 @@ export default function SeatingMapPage({ table, guestGreeting, onPrev, onNext })
           <source media="(orientation: portrait)" srcSet={mobileMapSrc} />
           <img
             src={desktopMapSrc}
-            alt={`Sơ đồ chỗ ngồi Tất Niên 2027 - Bàn ${table}`}
+            alt={`Sơ đồ chỗ ngồi Tất Niên 2026 - Bàn ${table}`}
             className="map-image"
             draggable={false}
           />

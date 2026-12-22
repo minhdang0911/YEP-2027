@@ -1,0 +1,118 @@
+export const GUEST_LIST = [
+  {
+    id: "avnet",
+    label: "1. AVNET ASIA PTE LTD (Linh kiện)",
+    coverTitle: "AVNET ASIA PTE LTD",
+    greeting: "AVNET ASIA PTE LTD",
+    defaultTable: "KM",
+  },
+  {
+    id: "wt-micro",
+    label: "2. WT MICROELECTRONICS SINGAPORE PTE. LTD (FUTURE LÀ 1 · Linh kiện)",
+    coverTitle: "WT MICROELECTRONICS SINGAPORE PTE. LTD",
+    greeting: "WT Microelectronics",
+    defaultTable: "KM",
+  },
+  {
+    id: "quiksol",
+    label: "3. QUIKSOL INT’L COMPONENTS PTE LTD (Linh kiện)",
+    coverTitle: "QUIKSOL INT’L COMPONENTS PTE LTD",
+    greeting: "QUIKSOL INT’L",
+    defaultTable: "KM",
+  },
+  {
+    id: "macnica",
+    label: "4. Macnica Cytech Pte Ltd (Linh kiện)",
+    coverTitle: "MACNICA CYTECH PTE LTD",
+    greeting: "Macnica Cytech",
+    defaultTable: "KM",
+  },
+  {
+    id: "lipers",
+    label: "5. LIPERS ENTERPRISE CO., LTD. (Linh kiện)",
+    coverTitle: "LIPERS ENTERPRISE CO., LTD.",
+    greeting: "LIPERS Enterprise",
+    defaultTable: "KM",
+  },
+  {
+    id: "cytech",
+    label: "6. Cytech Systems Limited (Linh kiện)",
+    coverTitle: "CYTECH SYSTEMS LIMITED",
+    greeting: "Cytech Systems",
+    defaultTable: "KM",
+  },
+  {
+    id: "epi",
+    label: "7. CÔNG TY CỔ PHẦN TẬP ĐOÀN CÔNG NGHỆ EPI (Relay, Simcom)",
+    coverTitle: "CÔNG TY CỔ PHẦN TẬP ĐOÀN CÔNG NGHỆ EPI",
+    greeting: "Công ty EPI",
+    defaultTable: "KM",
+  },
+  {
+    id: "hung-yih",
+    label: "8. CÔNG TY TNHH CÔNG NGHIỆP HUNG YIH (Dây điện)",
+    coverTitle: "CÔNG TY TNHH CÔNG NGHIỆP HUNG YIH",
+    greeting: "Công ty Hung Yih",
+    defaultTable: "KM",
+  },
+  {
+    id: "tkt",
+    label: "9. Công ty TNHH Tích Hợp Kĩ Thuật Cao TKT (SMT)",
+    coverTitle: "CÔNG TY TNHH TÍCH HỢP KĨ THUẬT CAO TKT",
+    greeting: "Công ty TKT",
+    defaultTable: "KM",
+  },
+  {
+    id: "kien-an",
+    label: "10. Công ty cổ phần khuôn mẫu Kiến An (Hộp nhựa & gia công)",
+    coverTitle: "CÔNG TY CỔ PHẦN KHUÔN MẪU KIẾN AN",
+    greeting: "Công ty Kiến An",
+    defaultTable: "KA",
+  },
+  {
+    id: "tan-tien-box",
+    label: "11. CÔNG TY TNHH SX – TM TÂN TIẾN BOX (Hộp giấy)",
+    coverTitle: "CÔNG TY TNHH SX - TM TÂN TIẾN BOX",
+    greeting: "Công ty Tân Tiến Box",
+    defaultTable: "KM",
+  },
+  {
+    id: "tan-phat",
+    label: "12. Công ty thiết kế và in ấn Tấn Phát (HDSD & PBH)",
+    coverTitle: "CÔNG TY THIẾT KẾ VÀ IN ẤN TẤN PHÁT",
+    greeting: "Công ty Tấn Phát",
+    defaultTable: "KM",
+  },
+  {
+    id: "anh-phuoc",
+    label: "13. Anh Phước (Băng keo)",
+    coverTitle: "ANH PHƯỚC",
+    greeting: "Anh Phước",
+    defaultTable: "KM",
+  },
+  {
+    id: "anh-khoa",
+    label: "14. Anh Khoa",
+    coverTitle: "ANH KHOA",
+    greeting: "Anh Khoa",
+    defaultTable: "KM",
+  },
+  {
+    id: "chi-tram",
+    label: "15. Chị Trâm",
+    coverTitle: "CHỊ TRÂM",
+    greeting: "Chị Trâm",
+    defaultTable: "KM",
+  },
+  {
+    id: "chi-hien",
+    label: "16. Chị Hiền",
+    coverTitle: "CHỊ HIỀN",
+    greeting: "Chị Hiền",
+    defaultTable: "KM",
+  },
+];
+
+export function findGuestById(id) {
+  return GUEST_LIST.find((g) => g.id === id) || null;
+}

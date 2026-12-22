@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import heroTetFrame from "../../assets/hero-tet-frame.jpg";
-import heroTetDesktop from "../../assets/hero-tet-desktop.jpg";
+import heroTetFrame from "../../assets/hero-tet-frame.webp";
+import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import ConfettiCanvas from "../ConfettiCanvas";
 import IkyLogoMark from "../IkyLogoMark";
 import "./EnvelopeHero.css";
@@ -107,7 +107,7 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
 
         <div className="hero-content-layer">
           <div ref={headerRef} className="hero-header-info">
-            <div className="hero-event-tag">YEAR END PARTY 2027</div>
+            <div className="hero-event-tag">YEAR END PARTY 2026</div>
             <div className="hero-guest-script">{guestGreeting}</div>
             <div className="hero-ornament-line">
               <span />
@@ -130,7 +130,7 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === "Enter" && handleOpen()}
-            aria-label="Mở thiệp mời Tất Niên 2027"
+            aria-label="Mở thiệp mời Tất Niên 2026"
           >
             <div ref={hintRef} className="tap-hint">
               Chạm để mở thiệp
@@ -166,7 +166,7 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
                   <div className="card-org-logo">
                     <IkyLogoMark width={54} />
                   </div>
-                  <div className="card-org">YEAR END PARTY 2027</div>
+                  <div className="card-org">YEAR END PARTY 2026</div>
                   <div className="card-divider" />
                   <div className="card-kicker">TRÂN TRỌNG KÍNH MỜI</div>
                   <div className="card-name">{guestGreeting}</div>

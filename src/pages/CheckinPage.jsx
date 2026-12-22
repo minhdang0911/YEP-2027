@@ -1,30 +1,66 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { findGuestById } from "../data/guests";
 import EnvelopeHero from "../components/envelope/EnvelopeHero";
 import InvitationFlipbook from "../components/InvitationFlipbook";
+import map01 from "../assets/map-01-desktop.webp";
+import map02 from "../assets/map-02-desktop.webp";
+import mobileMap01 from "../assets/map-01-mobile.webp";
+import mobileMap02 from "../assets/map-02-mobile.webp";
+import ledYepBg from "../assets/led-yep-2027.webp";
+import bgTetWebp from "../assets/bg-tet-2027.webp";
 
 export default function CheckinPage() {
   const [searchParams] = useSearchParams();
   const rawTable = (searchParams.get("table") || "KM").toUpperCase();
   const table = rawTable === "KA" ? "KA" : "KM";
+
+  const guestParam = searchParams.get("guest") || "";
+  const matchedGuest = findGuestById(guestParam);
+
   const title = searchParams.get("title") || "";
   const name = searchParams.get("name") || "";
 
-  const guestGreeting =
-    [title.trim(), name.trim()].filter(Boolean).join(" ") || "Quý khách";
+  const guestGreeting = matchedGuest
+    ? matchedGuest.greeting
+    : [title.trim(), name.trim()].filter(Boolean).join(" ") || "Quý khách";
 
-  const qrUrl = typeof window !== "undefined" ? window.location.href : `/checkin?table=${table}`;
+  const guestId = matchedGuest ? matchedGuest.id : table === "KA" ? "kien-an" : "lipers";
+  const coverImage = `/covers/${guestId}.webp`;
 
-  // "envelope" -> "book" (3-page flipbook)
+  const qrUrl =
+    typeof window !== "undefined" ? window.location.href : `/checkin?table=${table}`;
+
   const [phase, setPhase] = useState("envelope");
   const audioRef = useRef(null);
 
   useEffect(() => {
-    const hasGuest = Boolean(title.trim() || name.trim());
+    const hasGuest = Boolean(matchedGuest || title.trim() || name.trim());
     document.title = hasGuest
-      ? `Kính gửi ${guestGreeting} · Bàn ${table} - Tất Niên 2027 iKY`
-      : `Thiệp Mời Tất Niên 2027 · Bàn ${table} - iKY`;
-  }, [guestGreeting, table, title, name]);
+      ? `Kính gửi ${guestGreeting} · Bàn ${table} - Tất Niên 2026 iKY`
+      : `Thiệp Mời Tất Niên 2026 · Bàn ${table} - iKY`;
+  }, [matchedGuest, guestGreeting, table, title, name]);
+
+  // Tải & giải mã sẵn toàn bộ ảnh của thiệp + sơ đồ bàn ngay khi vừa vào trang
+  useEffect(() => {
+    const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+    const mapSrc =
+      table === "KA"
+        ? isPortrait
+          ? mobileMap02
+          : map02
+        : isPortrait
+          ? mobileMap01
+          : map01;
+
+    const urls = [coverImage, mapSrc, ledYepBg, bgTetWebp];
+    urls.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      img.decode?.().catch(() => {});
+    });
+  }, [coverImage, table]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -33,7 +69,7 @@ export default function CheckinPage() {
 
     const tryPlay = () => {
       const p = audio.play();
-      if (p && typeof p.catch === "function") p.catch(() => { });
+      if (p && typeof p.catch === "function") p.catch(() => {});
     };
 
     tryPlay();
@@ -60,13 +96,13 @@ export default function CheckinPage() {
 
   const ensureAudio = () => {
     if (audioRef.current?.paused) {
-      audioRef.current.play().catch(() => { });
+      audioRef.current.play().catch(() => {});
     }
   };
 
   return (
     <div style={{ position: "relative", width: "100vw", height: "100dvh", overflow: "hidden", background: "#071024" }}>
-      <audio ref={audioRef} src="/media/musicc.mp3" autoPlay loop preload="auto" />
+      <audio ref={audioRef} src="/media/music.mp3" autoPlay loop preload="auto" />
 
       {phase === "envelope" && (
         <EnvelopeHero
@@ -81,6 +117,7 @@ export default function CheckinPage() {
         <InvitationFlipbook
           table={table}
           guestGreeting={guestGreeting}
+          coverImage={coverImage}
           qrUrl={qrUrl}
         />
       )}

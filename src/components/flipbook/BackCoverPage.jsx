@@ -1,6 +1,6 @@
 import ikyLogo from "../../assets/iky-logo-transparent.png";
-import heroTetDesktop from "../../assets/hero-tet-desktop.jpg";
-import bgTetGif from "../../assets/bg-tet-2027.gif";
+import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
+import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StylizedArrow from "./StylizedArrow";
 
 export default function BackCoverPage({ guestGreeting, onPrev }) {
@@ -124,7 +124,7 @@ export default function BackCoverPage({ guestGreeting, onPrev }) {
             <img src={ikyLogo} alt="iKY" className="bc-logo" />
             <div className="bc-company">CÔNG TY CỔ PHẦN CÔNG NGHỆ TIỆN ÍCH THÔNG MINH</div>
 
-            <div className="bc-kicker">TIỆC TẤT NIÊN 2027</div>
+            <div className="bc-kicker">TIỆC TẤT NIÊN 2026</div>
             <div className="bc-title">Trân Trọng Cảm Ơn</div>
             <div className="bc-divider" />
             <div className="bc-guest">Kính chúc {guestGreeting}</div>

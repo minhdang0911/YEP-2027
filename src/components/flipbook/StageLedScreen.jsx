@@ -1,9 +1,9 @@
-import ledYepBg from "../../assets/led-yep-2027.jpg";
+import ledYepBg from "../../assets/led-yep-2027.webp";
 import ikyLogo from "../../assets/iky-logo-transparent.png";
 
 export default function StageLedScreen() {
   return (
-    <div className="stage-led-overlay" aria-label="Màn hình LED Year End Party 2027">
+    <div className="stage-led-overlay" aria-label="Màn hình LED Year End Party 2026">
       <svg
         viewBox="0 0 480 220"
         className="led-svg"
@@ -65,7 +65,7 @@ export default function StageLedScreen() {
           letterSpacing="4"
           filter="url(#ledTextShadow)"
         >
-          2027
+          2026
         </text>
 
         <text

@@ -7,7 +7,7 @@ import "./InvitationFlipbook.css";
 import "./flipbook/FlipbookCovers.css";
 import "./flipbook/SeatingMapPage.css";
 
-export default function InvitationFlipbook({ table, guestGreeting, qrUrl }) {
+export default function InvitationFlipbook({ table, guestGreeting, coverImage, qrUrl }) {
   const [pageIdx, setPageIdx] = useState(0); // 0: Bìa đầu, 1: Sơ đồ, 2: Bìa cuối
   const [isFlipping, setIsFlipping] = useState(false);
 
@@ -121,7 +121,13 @@ export default function InvitationFlipbook({ table, guestGreeting, qrUrl }) {
     >
       <div ref={pageRef} className="book-page-sheet">
         {pageIdx === 0 && (
-          <CoverPage table={table} qrUrl={qrUrl} onNext={() => goToPage(1)} />
+          <CoverPage
+            table={table}
+            guestGreeting={guestGreeting}
+            coverImage={coverImage}
+            qrUrl={qrUrl}
+            onNext={() => goToPage(1)}
+          />
         )}
         {pageIdx === 1 && (
           <SeatingMapPage

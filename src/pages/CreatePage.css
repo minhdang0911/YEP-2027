@@ -123,8 +123,9 @@
   color: #ffffff;
 }
 
-/* Input */
-.qr-input {
+/* Input & Select */
+.qr-input,
+.qr-select {
   width: 100%;
   padding: 11px 13px;
   border-radius: 6px;
@@ -137,10 +138,15 @@
   transition: border-color 0.12s ease;
 }
 
+.qr-select {
+  cursor: pointer;
+}
+
 .qr-input::placeholder {
   color: #a1a1aa;
 }
 
-.qr-input:focus {
+.qr-input:focus,
+.qr-select:focus {
   border-color: #09090b;
 }

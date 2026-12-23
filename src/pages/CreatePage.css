@@ -6,11 +6,13 @@
   font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   display: flex;
   justify-content: center;
-  padding: clamp(24px, 6vw, 64px) 20px;
+  padding: clamp(20px, 5vw, 64px) clamp(14px, 4vw, 20px);
+  overflow-x: hidden;
 }
 
 .qr-container {
   width: min(860px, 100%);
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -46,17 +48,18 @@
 /* Grid */
 .qr-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
   border-bottom: 1px solid #e4e4e7;
 }
 
 @media (max-width: 760px) {
   .qr-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .qr-form-col {
+  min-width: 0;
   padding: 28px 32px 28px 0;
   border-right: 1px solid #e4e4e7;
   display: flex;
@@ -66,13 +69,14 @@
 
 @media (max-width: 760px) {
   .qr-form-col {
-    padding: 24px 0;
+    padding: 22px 0;
     border-right: none;
     border-bottom: 1px solid #e4e4e7;
   }
 }
 
 .qr-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;

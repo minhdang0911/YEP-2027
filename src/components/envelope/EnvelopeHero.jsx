@@ -4,6 +4,7 @@ import heroTetFrame from "../../assets/hero-tet-frame.webp";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import ConfettiCanvas from "../ConfettiCanvas";
 import IkyLogoMark from "../IkyLogoMark";
+import EnvelopeInnerCard from "./EnvelopeInnerCard";
 import "./EnvelopeHero.css";
 import "./EnvelopeCard.css";
 
@@ -90,7 +91,7 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
       )
       .to(cardRef.current, { y: -38, duration: 0.7, ease: "power2.out" }, 0.35)
       .to(headerRef.current, { opacity: 0.15, y: -16, duration: 0.9, ease: "power2.out" }, 1.05)
-      .to(cardRef.current, { y: -148, scale: 1.12, duration: 1.4, ease: "power3.out" }, 1.05)
+      .to(cardRef.current, { y: -148, scale: 1.05, duration: 1.4, ease: "power3.out" }, 1.05)
       .to(envelopeRef.current, { y: 62, duration: 1.4, ease: "power3.out" }, 1.05)
       .to(stageRef.current, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, "+=2.0");
   };
@@ -158,21 +159,11 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
               </div>
 
               <div ref={cardRef} className="env-card">
-                <div className="env-card-inner">
-                  <div className="card-corner tl" />
-                  <div className="card-corner tr" />
-                  <div className="card-corner bl" />
-                  <div className="card-corner br" />
-                  <div className="card-org-logo">
-                    <IkyLogoMark width={54} />
-                  </div>
-                  <div className="card-org">YEAR END PARTY 2026</div>
-                  <div className="card-divider" />
-                  <div className="card-kicker">TRÂN TRỌNG KÍNH MỜI</div>
-                  <div className="card-name">{guestGreeting}</div>
-                  <div className="card-meta">20/01/2027 • Nhà hàng Tấm Palace</div>
-                  <div className="card-table-badge">Vị trí: Bàn {table}</div>
-                </div>
+                <EnvelopeInnerCard
+                  guestGreeting={guestGreeting}
+                  table={table}
+                  isRevealed={isOpening}
+                />
               </div>
 
               <div className="env-front-pocket">

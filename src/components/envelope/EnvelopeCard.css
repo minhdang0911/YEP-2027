@@ -1,51 +1,228 @@
 .env-card {
   position: absolute;
-  left: 5%;
-  right: 5%;
-  bottom: 8%;
-  height: 92%;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #fffdf8 0%, #f9f1e1 100%);
-  border: 1.5px solid #cda06e;
-  box-shadow: 0 14px 36px rgba(4, 10, 26, 0.48);
-  padding: 8px;
+  left: 6.5%;
+  right: 6.5%;
+  bottom: 6%;
+  height: 90%;
+  border-radius: 12px;
+  background: linear-gradient(155deg, #fffef9 0%, #fcf4e2 52%, #f4e4c4 100%);
+  border: 1.5px solid #c99a52;
+  box-shadow:
+    0 14px 34px rgba(4, 10, 26, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  padding: clamp(6px, 1.3vw, 8px);
   z-index: 2;
+  transition: box-shadow 0.6s ease;
+}
+
+.env-card.is-front {
+  box-shadow:
+    0 28px 64px rgba(2, 6, 18, 0.78),
+    0 0 28px rgba(212, 166, 87, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .env-card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(205, 160, 110, 0.55);
-  border-radius: 6px;
-  padding: 12px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(197, 147, 72, 0.65);
+  border-radius: 8px;
+  padding: clamp(10px, 2.2vw, 16px) clamp(14px, 3vw, 22px);
+  background: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.88), rgba(249, 237, 212, 0.35) 75%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 5px;
+  gap: clamp(3px, 0.85vw, 6px);
 }
 
-.card-corner {
+.card-inner-rim {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: #cda06e;
-  border-style: solid;
+  inset: 4px;
+  border: 1px solid rgba(197, 147, 72, 0.28);
+  border-radius: 5px;
+  pointer-events: none;
 }
-.card-corner.tl { top: 5px; left: 5px; border-width: 1.5px 0 0 1.5px; }
-.card-corner.tr { top: 5px; right: 5px; border-width: 1.5px 1.5px 0 0; }
-.card-corner.bl { bottom: 5px; left: 5px; border-width: 0 0 1.5px 1.5px; }
-.card-corner.br { bottom: 5px; right: 5px; border-width: 0 1.5px 1.5px 0; }
 
-.card-org-logo { margin-bottom: 2px; }
-.card-org { font-family: "Cormorant Garamond", serif; font-size: 13.5px; font-weight: 700; letter-spacing: 2px; color: #8b6533; }
-.card-divider { width: 50%; height: 1px; background: linear-gradient(90deg, transparent, #cda06e, transparent); }
-.card-kicker { font-family: "Cormorant Garamond", serif; font-size: 12px; font-weight: 700; letter-spacing: 2.2px; color: #0f2454; margin-top: 2px; }
-.card-name { font-family: "Dancing Script", cursive; font-size: 32px; font-weight: 700; color: #a6783a; line-height: 1.15; }
-.card-meta { font-size: 10.5px; color: #64748b; font-weight: 600; }
-.card-table-badge { margin-top: 3px; padding: 4px 16px; border-radius: 999px; background: #0f2454; color: #fde047; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; }
+.card-watermark {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 100% 100%, transparent 9px, #9e7028 9.5px, #9e7028 10.5px, transparent 11px),
+    radial-gradient(circle at 0% 100%, transparent 9px, #9e7028 9.5px, #9e7028 10.5px, transparent 11px);
+  background-size: 22px 11px;
+}
+
+.card-foil-sheen {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.65) 48%,
+    rgba(245, 210, 128, 0.35) 52%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.env-card-inner.is-revealed .card-foil-sheen {
+  animation: foilSweep 1.5s ease-out 1.45s forwards;
+}
+
+@keyframes foilSweep {
+  0% { transform: translateX(-110%); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateX(110%); opacity: 0; }
+}
+
+.card-filigree {
+  position: absolute;
+  width: clamp(18px, 4vw, 24px);
+  height: clamp(18px, 4vw, 24px);
+  pointer-events: none;
+}
+.card-filigree.tl { top: 5px; left: 5px; }
+.card-filigree.tr { top: 5px; right: 5px; transform: scaleX(-1); }
+.card-filigree.bl { bottom: 5px; left: 5px; transform: scaleY(-1); }
+.card-filigree.br { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+.card-crest-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 78%;
+}
+
+.crest-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c59348, transparent);
+}
+
+.crest-diamond {
+  font-size: 9px;
+  color: #b88435;
+  line-height: 1;
+}
+
+.card-org-logo {
+  display: grid;
+  place-items: center;
+}
+
+.card-kicker {
+  position: relative;
+  z-index: 1;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(9px, 1.9vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: #0f2454;
+  margin-top: 1px;
+}
+
+.card-name-frame {
+  position: relative;
+  z-index: 1;
+  max-width: 94%;
+  padding: clamp(3px, 0.7vw, 5px) clamp(10px, 2vw, 16px);
+  border-top: 1px solid rgba(197, 147, 72, 0.4);
+  border-bottom: 1px solid rgba(197, 147, 72, 0.4);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+}
+
+.card-name {
+  font-family: "Playfair Display", "Cormorant Garamond", serif;
+  font-size: clamp(14.5px, 3.6vw, 21px);
+  font-weight: 700;
+  color: #0e2252;
+  line-height: 1.24;
+  letter-spacing: 0.4px;
+  word-break: break-word;
+}
+
+.card-event-banner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 1px;
+}
+
+.card-event-sub {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(8px, 1.6vw, 9px);
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  color: #7c5c2e;
+}
+
+.card-event-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(15px, 3.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  background: linear-gradient(135deg, #8b5a19 0%, #c8943a 45%, #7c4f15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.1;
+}
+
+.card-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(8.5px, 1.9vw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  color: #3b4b68;
+}
+
+.meta-dot {
+  color: #c59348;
+}
+
+.card-table-badge {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: clamp(4px, 0.9vw, 5px) clamp(14px, 3vw, 18px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #16306b 0%, #0b1b42 100%);
+  border: 1px solid #d4a657;
+  box-shadow: 0 4px 12px rgba(11, 27, 66, 0.28);
+  color: #fde68a;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(10px, 2.2vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.badge-star {
+  font-size: 9px;
+  color: #f6c96c;
+}
 
 .env-wax-seal {
   position: absolute;

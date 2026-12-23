@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { GUEST_LIST } from "../data/guests";
+import { downloadInvitationCard } from "../utils/exportCoverCard";
 import GuestSelect from "../components/create/GuestSelect";
 import QrPreviewPanel from "../components/create/QrPreviewPanel";
 import "./CreatePage.css";
@@ -16,6 +17,7 @@ export default function CreatePage() {
   const [guestId, setGuestId] = useState(GUEST_LIST[0].id);
   const [table, setTable] = useState(GUEST_LIST[0].defaultTable);
   const [copied, setCopied] = useState(false);
+  const [exportingCard, setExportingCard] = useState(false);
 
   const qrRef = useRef(null);
 
@@ -63,6 +65,21 @@ export default function CreatePage() {
     link.download = `QR-${table}-${selectedGuest.id}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
+  };
+
+  const downloadCardWithQr = async () => {
+    const canvas = qrRef.current?.querySelector("canvas");
+    if (!canvas || exportingCard) return;
+    setExportingCard(true);
+    try {
+      await downloadInvitationCard({
+        coverSrc: `/covers/${selectedGuest.id}.webp`,
+        qrCanvas: canvas,
+        filename: `Thiep-${table}-${selectedGuest.id}.png`,
+      });
+    } finally {
+      setExportingCard(false);
+    }
   };
 
   return (
@@ -129,7 +146,9 @@ export default function CreatePage() {
             fullUrl={fullUrl}
             guestDisplay={selectedGuest.greeting}
             table={table}
-            onDownload={downloadQR}
+            onDownloadQr={downloadQR}
+            onDownloadCard={downloadCardWithQr}
+            exportingCard={exportingCard}
           />
         </div>
       </div>

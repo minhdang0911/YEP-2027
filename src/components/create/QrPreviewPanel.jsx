@@ -1,8 +1,16 @@
 import { QRCodeCanvas } from "qrcode.react";
-import { Download } from "lucide-react";
+import { Download, ImageDown } from "lucide-react";
 import "./QrPreviewPanel.css";
 
-export default function QrPreviewPanel({ qrRef, fullUrl, guestDisplay, table, onDownload }) {
+export default function QrPreviewPanel({
+  qrRef,
+  fullUrl,
+  guestDisplay,
+  table,
+  onDownloadQr,
+  onDownloadCard,
+  exportingCard,
+}) {
   return (
     <section className="qr-output-col">
       <div className="qr-canvas-box" ref={qrRef}>
@@ -10,8 +18,8 @@ export default function QrPreviewPanel({ qrRef, fullUrl, guestDisplay, table, on
           value={fullUrl}
           size={210}
           bgColor="#ffffff"
-          fgColor="#09090b"
-          level="H"
+          fgColor="#0e1e44"
+          level="M"
           includeMargin={false}
         />
       </div>
@@ -21,10 +29,22 @@ export default function QrPreviewPanel({ qrRef, fullUrl, guestDisplay, table, on
         <div className="qr-summary-table">Bàn {table}</div>
       </div>
 
-      <button type="button" onClick={onDownload} className="btn-outline full">
-        <Download size={15} />
-        <span>Tải PNG</span>
-      </button>
+      <div className="qr-download-group">
+        <button type="button" onClick={onDownloadQr} className="btn-outline full">
+          <Download size={15} />
+          <span>Tải mã QR</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onDownloadCard}
+          disabled={exportingCard}
+          className="btn-solid full"
+        >
+          <ImageDown size={15} />
+          <span>{exportingCard ? "Đang xuất ảnh..." : "Tải thiệp kèm QR"}</span>
+        </button>
+      </div>
     </section>
   );
 }

@@ -56,13 +56,7 @@ export default function CheckinPage() {
           ? mobileMap01
           : map01;
 
-    const urls = [coverImage, mapSrc, ledYepBg, bgTetWebp];
-    urls.forEach((src) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = src;
-      img.decode?.().catch(() => { });
-    });
+    preloadImages([coverImage, mapSrc, ledYepBg, ikyLogo, heroTetDesktop, bgTetWebp]);
   }, [coverImage, table]);
 
   useEffect(() => {

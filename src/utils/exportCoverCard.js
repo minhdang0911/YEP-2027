@@ -37,7 +37,8 @@ export async function downloadInvitationCard({ coverSrc, qrCanvas, filename }) {
   const qrX = slotX + Math.round((slotW - qrSize) / 2);
   const qrY = slotY + Math.round((slotH - qrSize) / 2);
 
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
 
   const link = document.createElement("a");

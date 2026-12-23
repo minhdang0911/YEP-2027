@@ -1,5 +1,5 @@
-import { QRCodeCanvas } from "qrcode.react";
 import { Download, ImageDown } from "lucide-react";
+import IkyQrCanvas from "../IkyQrCanvas";
 import "./QrPreviewPanel.css";
 
 export default function QrPreviewPanel({
@@ -14,13 +14,10 @@ export default function QrPreviewPanel({
   return (
     <section className="qr-output-col">
       <div className="qr-canvas-box" ref={qrRef}>
-        <QRCodeCanvas
+        <IkyQrCanvas
           value={fullUrl}
-          size={210}
-          bgColor="#ffffff"
-          fgColor="#0e1e44"
-          level="M"
-          includeMargin={false}
+          size={640}
+          style={{ width: 210, height: 210, display: "block" }}
         />
       </div>
 

@@ -1,4 +1,4 @@
-import { QRCodeCanvas } from "qrcode.react";
+import IkyQrCanvas from "../IkyQrCanvas";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StylizedArrow from "./StylizedArrow";
@@ -22,12 +22,9 @@ export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onN
           />
 
           <div className="cover-qr-slot">
-            <QRCodeCanvas
+            <IkyQrCanvas
               value={qrUrl}
-              size={160}
-              bgColor="#ffffff"
-              fgColor="#0e1e44"
-              level="M"
+              size={360}
               style={{ width: "100%", height: "100%", display: "block" }}
             />
           </div>

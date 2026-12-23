@@ -213,7 +213,9 @@
 
 .bc-guest {
   font-family: "Cormorant Garamond", serif;
-  font-size: 27px;
+  font-size: clamp(18px, 3vw, 25px);
+  line-height: 1.25;
+  max-width: 92%;
   font-weight: 700;
   color: #ffffff;
 }

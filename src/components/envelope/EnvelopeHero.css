@@ -81,6 +81,14 @@
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
 }
 
+.hero-guest-script.is-long-name {
+  font-family: "Playfair Display", "Cormorant Garamond", serif;
+  font-size: clamp(19px, 4.4vw, 32px);
+  line-height: 1.24;
+  letter-spacing: 0.6px;
+  max-width: min(760px, 90vw);
+}
+
 .hero-ornament-line {
   display: flex;
   align-items: center;

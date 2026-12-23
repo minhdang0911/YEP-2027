@@ -212,13 +212,13 @@
 }
 
 .sgg-kicker { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #8b6533; white-space: nowrap; }
-.sgg-name { font-family: "Dancing Script", cursive; font-size: 18px; font-weight: 700; color: #0e1e44; line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sgg-name { font-family: "Playfair Display", "Cormorant Garamond", serif; font-size: 13px; font-weight: 700; color: #0e1e44; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sgg-table { padding-left: 8px; border-left: 1px solid #dfd7c8; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #0e1e44; white-space: nowrap; }
 
 @media (orientation: portrait) {
   .stage-guest-greeting { left: 12px; top: 12px; padding: 4px 10px; gap: 6px; max-width: calc(100vw - 24px); }
   .sgg-kicker { font-size: 8.5px; }
-  .sgg-name { font-size: 16px; }
+  .sgg-name { font-size: 11.5px; }
   .sgg-table { font-size: 9.5px; padding-left: 6px; }
 }
 

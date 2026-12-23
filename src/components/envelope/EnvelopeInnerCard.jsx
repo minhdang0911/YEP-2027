@@ -52,7 +52,9 @@ export default function EnvelopeInnerCard({ guestGreeting, table, isRevealed }) 
       <div className="card-kicker">TRÂN TRỌNG KÍNH MỜI</div>
 
       <div className="card-name-frame">
-        <div className="card-name">{guestGreeting}</div>
+        <div className={`card-name${guestGreeting.length > 22 ? " is-long" : ""}`}>
+          {guestGreeting}
+        </div>
       </div>
 
       <div className="card-event-banner">

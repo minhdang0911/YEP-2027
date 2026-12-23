@@ -25,6 +25,7 @@ export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onN
             <IkyQrCanvas
               value={qrUrl}
               size={360}
+              marginModules={1.4}
               style={{ width: "100%", height: "100%", display: "block" }}
             />
           </div>

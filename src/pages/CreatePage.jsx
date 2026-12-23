@@ -74,6 +74,7 @@ export default function CreatePage() {
     try {
       await downloadInvitationCard({
         coverSrc: `/covers/${selectedGuest.id}.webp`,
+        qrValue: fullUrl,
         qrCanvas: canvas,
         filename: `Thiep-${table}-${selectedGuest.id}.png`,
       });

@@ -81,12 +81,16 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Tự động lật từ sơ đồ bàn (trang 2) sang bìa cảm ơn (trang 3) sau 20 giây
+  // Tự động lật trang: bìa đầu -> sơ đồ sau 5-8s random; sơ đồ -> bìa cảm ơn sau 20s
   useEffect(() => {
-    if (pageIdx !== 1) return;
+    if (pageIdx !== 0 && pageIdx !== 1) return;
+    const delay = pageIdx === 0 ? 5000 + Math.random() * 3000 : 20000;
+    const nextIdx = pageIdx + 1;
     const timer = setTimeout(() => {
-      if (!isFlippingRef.current) completeFlipTo(2, 1);
-    }, 20000);
+      if (!isFlippingRef.current && !dragRef.current.active) {
+        completeFlipTo(nextIdx, 1);
+      }
+    }, delay);
     return () => clearTimeout(timer);
   }, [pageIdx]);
 

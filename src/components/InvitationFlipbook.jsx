@@ -144,7 +144,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
       onMouseUp={onDragEnd}
       onMouseLeave={onDragEnd}
     >
-      <div ref={pageRef} className="book-page-sheet">
+      <div ref={pageRef} className={`book-page-sheet${isFlipping ? " is-flipping" : ""}`}>
         {pageIdx === 0 && (
           <CoverPage
             table={table}

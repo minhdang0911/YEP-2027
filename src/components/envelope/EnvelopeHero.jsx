@@ -5,6 +5,7 @@ import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import ConfettiCanvas from "../ConfettiCanvas";
 import IkyLogoMark from "../IkyLogoMark";
 import EnvelopeInnerCard from "./EnvelopeInnerCard";
+import HeroGalaOverlay from "./HeroGalaOverlay";
 import "./EnvelopeHero.css";
 import "./EnvelopeCard.css";
 
@@ -103,6 +104,8 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
           <source media="(orientation: portrait)" srcSet={heroTetFrame} />
           <img src={heroTetDesktop} alt="" className="hero-frame-bg" aria-hidden="true" />
         </picture>
+
+        <HeroGalaOverlay />
 
         <ConfettiCanvas burstTrigger={burstCount} />
 

@@ -165,13 +165,13 @@
   z-index: 2;
   width: 100%;
   height: 100%;
-  padding: 36px 32px 44px;
+  padding: clamp(20px, 4.2%, 34px) 24px clamp(24px, 5%, 38px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 14px;
+  gap: clamp(8px, 1.8%, 13px);
 }
 
 .bc-logo {
@@ -189,8 +189,8 @@
 }
 
 .bc-kicker {
-  margin-top: 22px;
-  font-size: 13px;
+  margin-top: clamp(8px, 2.5%, 20px);
+  font-size: clamp(11px, 2vw, 13px);
   font-weight: 700;
   letter-spacing: 3.5px;
   color: #f3d285;
@@ -211,29 +211,26 @@
   background: linear-gradient(90deg, transparent, #e5be62, transparent);
 }
 
-.bc-guest {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(18px, 3vw, 25px);
-  line-height: 1.25;
-  max-width: 92%;
-  font-weight: 700;
-  color: #ffffff;
-}
+.bc-guest { font-family: "Cormorant Garamond", serif; font-size: clamp(18px, 3vw, 25px); line-height: 1.25; max-width: 92%; font-weight: 700; color: #ffffff; }
+.bc-message { margin: 0; font-size: 14.5px; line-height: 1.65; color: #e2e8f0; max-width: 350px; }
 
-.bc-message {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #e2e8f0;
-  max-width: 350px;
-}
+.bc-footer-actions { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
-.bc-pill {
-  margin-top: auto;
-  padding: 6px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+.bc-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
   border-radius: 999px;
+  background: linear-gradient(135deg, #f8e396 0%, #e5be62 100%);
+  color: #132552;
   font-size: 12.5px;
-  font-style: italic;
-  color: #f8fafc;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
+
+.bc-maps-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+.bc-pill { padding: 5px 18px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; font-size: 12px; font-style: italic; color: #f8fafc; }

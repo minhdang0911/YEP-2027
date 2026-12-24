@@ -43,12 +43,13 @@ export default function EnvelopeInnerCard({ guestGreeting, table, isRevealed }) 
         <span className="crest-line" />
         <span className="crest-diamond">✦</span>
         <div className="card-org-logo">
-          <IkyLogoMark width={46} />
+          <IkyLogoMark width={40} />
         </div>
         <span className="crest-diamond">✦</span>
         <span className="crest-line" />
       </div>
 
+      <div className="card-host-company">CÔNG TY CỔ PHẦN CÔNG NGHỆ TIỆN ÍCH THÔNG MINH</div>
       <div className="card-kicker">TRÂN TRỌNG KÍNH MỜI</div>
 
       <div className="card-name-frame">
@@ -58,11 +59,13 @@ export default function EnvelopeInnerCard({ guestGreeting, table, isRevealed }) 
       </div>
 
       <div className="card-event-banner">
-        <span className="card-event-sub">THAM DỰ</span>
-        <span className="card-event-title">TIỆC TẤT NIÊN 2026</span>
+        <span className="card-event-sub">── ĐẾN THAM DỰ ──</span>
+        <span className="card-event-title">Tiệc Tất Niên 2026</span>
       </div>
 
       <div className="card-meta">
+        <span>17:00</span>
+        <span className="meta-dot">•</span>
         <span>20.01.2027</span>
         <span className="meta-dot">•</span>
         <span>NHÀ HÀNG TẤM PALACE</span>

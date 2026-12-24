@@ -1,7 +1,11 @@
+import { ArrowUpRight, MapPin } from "lucide-react";
 import ikyLogo from "../../assets/iky-logo-transparent.png";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StylizedArrow from "./StylizedArrow";
+
+const TAM_PALACE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+T%E1%BA%A5m+Palace,+191+%C4%90%C6%B0%E1%BB%9Dng+V%C3%A0nh+%C4%90ai+Trong,+An+L%E1%BA%A1c,+B%C3%ACnh+T%C3%A2n,+TP.HCM";
 
 export default function BackCoverPage({ guestGreeting, onPrev }) {
   return (
@@ -133,7 +137,21 @@ export default function BackCoverPage({ guestGreeting, onPrev }) {
               <br />
               Sự hiện diện của Quý khách là niềm vinh hạnh lớn của chúng tôi!
             </p>
-            <div className="bc-pill">Rất hân hạnh được đón tiếp!</div>
+            <div className="bc-footer-actions">
+              <a
+                href={TAM_PALACE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bc-maps-btn"
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+              >
+                <MapPin size={14} />
+                <span>Chỉ đường Tấm Palace</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <div className="bc-pill">Rất hân hạnh được đón tiếp!</div>
+            </div>
           </div>
         </div>
       </div>

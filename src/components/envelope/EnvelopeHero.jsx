@@ -112,7 +112,14 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
         <div className="hero-content-layer">
           <div ref={headerRef} className="hero-header-info">
             <div className="hero-event-tag">YEAR END PARTY 2026</div>
-            <div className={`hero-guest-script${guestGreeting.length > 22 ? " is-long-name" : ""}`}>
+            <div
+              className={`hero-guest-script${
+                guestGreeting.length > 22 ||
+                (guestGreeting.length > 2 && guestGreeting === guestGreeting.toUpperCase())
+                  ? " is-company-name"
+                  : ""
+              }`}
+            >
               {guestGreeting}
             </div>
             <div className="hero-ornament-line">

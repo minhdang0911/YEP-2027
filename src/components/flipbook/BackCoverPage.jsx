@@ -5,7 +5,7 @@ import bgTetGif from "../../assets/bg-tet-2027.webp";
 import StylizedArrow from "./StylizedArrow";
 
 const TAM_PALACE_MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+T%E1%BA%A5m+Palace,+191+%C4%90%C6%B0%E1%BB%9Dng+V%C3%A0nh+%C4%90ai+Trong,+An+L%E1%BA%A1c,+B%C3%ACnh+T%C3%A2n,+TP.HCM";
+  "https://www.google.com/maps/dir//T%E1%BA%A5m+Palace+-+Trung+T%C3%A2m+H%E1%BB%99i+Ngh%E1%BB%8B+%26+Y%E1%BA%BFn+Ti%E1%BB%87c,+191+%C4%90.+V%C3%A0nh+%C4%90ai+Trong,+An+L%E1%BA%A1c,+H%E1%BB%93+Ch%C3%AD+Minh+70000,+Vi%E1%BB%87t+Nam/@10.747676,106.5385912,13z/data=!4m18!1m8!3m7!1s0x31752dcd06e96c5f:0x9678b421ed0e39c5!2zVOG6pW0gUGFsYWNlIC0gVHJ1bmcgVMOibSBI4buZaSBOZ2jhu4sgJiBZ4bq_biBUaeG7h2M!8m2!3d10.747676!4d106.6148089!15sClVOaMOgIGjDoG5nIFThuqVtIFBhbGFjZSwgMTkxIMSQxrDhu51uZyBWw6BuaCDEkGFpIFRyb25nLCBBbiBM4bqhYywgQsOsbmggVMOibiwgVFAuSENNWlMiUW5ow6AgaMOgbmcgdOG6pW0gcGFsYWNlIDE5MSDEkcaw4budbmcgdsOgbmggxJFhaSB0cm9uZyBhbiBs4bqhYyBiw6xuaCB0w6JuIHRwIGhjbZIBC2V2ZW50X3ZlbnVlmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDI1T1dGcHJjRTFhVlUweFRsVTFVVmt3Y3pSamJtaHJVekZPVEU1c1JSQULgAQD6AQQIABAn!16s%2Fg%2F11dxrtdbz0!4m8!1m0!1m5!1m1!1s0x31752dcd06e96c5f:0x9678b421ed0e39c5!2m2!1d106.6148089!2d10.747676!3e0?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
 
 export default function BackCoverPage({ guestGreeting, onPrev }) {
   return (

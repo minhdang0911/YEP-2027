@@ -1,7 +1,16 @@
 {
+  "functions": {
+    "api/checkin.js": {
+      "includeFiles": "dist/index.html"
+    }
+  },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/checkin",
+      "destination": "/api/checkin"
+    },
+    {
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

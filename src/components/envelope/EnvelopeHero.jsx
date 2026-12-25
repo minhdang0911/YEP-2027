@@ -181,10 +181,12 @@ export default function EnvelopeHero({
                       <IkyQrCanvas value={qrUrl} size={360} marginModules={1.4} style={{ width: "100%", height: "100%", display: "block" }} />
                     </div>
                   </div>
-                  <button type="button" className="card-side-cue right" onClick={(e) => { e.stopPropagation(); finishToNext(); }}>
-                    <span className="cue-text">Vuốt hoặc bấm lật →</span>
-                    <StylizedArrow direction="right" />
-                  </button>
+                  {isExpanded && (
+                    <button type="button" className="card-side-cue right" onClick={(e) => { e.stopPropagation(); finishToNext(); }}>
+                      <span className="cue-text">Vuốt hoặc bấm lật →</span>
+                      <StylizedArrow direction="right" />
+                    </button>
+                  )}
                 </div>
               </div>
 

@@ -64,9 +64,13 @@
 @media (orientation: portrait) {
   .hero-content-layer {
     justify-content: center;
-    padding-top: clamp(92px, 16dvh, 175px);
-    padding-bottom: clamp(82px, 13dvh, 145px);
-    gap: clamp(14px, 2.8dvh, 28px);
+    padding-top: clamp(116px, 20dvh, 205px);
+    padding-bottom: clamp(118px, 20.5dvh, 210px);
+    gap: clamp(11px, 2dvh, 20px);
+  }
+  .hero-event-tag {
+    font-size: clamp(18px, 4.4vw, 24px);
+    letter-spacing: 2.8px;
   }
 }
 
@@ -192,6 +196,13 @@
   width: min(440px, 86vw);
   height: min(290px, 57vw);
   perspective: 1400px;
+}
+
+@media (orientation: portrait) {
+  .luxury-envelope {
+    width: min(328px, 72vw);
+    height: min(216px, 47.5vw);
+  }
 }
 
 .env-back-panel {

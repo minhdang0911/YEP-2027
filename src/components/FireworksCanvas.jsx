@@ -21,21 +21,21 @@ const FINALE_PRESETS = [
   },
 ];
 
-export default function FireworksCanvas({ burstTrigger = 0, className = "fireworks-canvas" }) {
+export default function FireworksCanvas({ burstTrigger = 0, className = "fireworks-canvas", allowThankYou = false }) {
   const canvasRef = useRef(null);
   const stateRef = useRef({ rockets: [], sparks: [], blooms: [] });
   const sizeRef = useRef({ w: 0, h: 0 });
-  const lastIkyRef = useRef(0);
+  const lastSpecialRef = useRef(0);
 
-  const trySpawnIky = (zone = "any") => {
+  const trySpawnSpecial = (style = "iky", zone = "any") => {
     const st = stateRef.current;
     const now = Date.now();
-    if (now - lastIkyRef.current < 5500) return false;
-    if (st.rockets.some((r) => r.style === "iky")) return false;
-    if (st.sparks.some((s) => s.isIky)) return false;
-    lastIkyRef.current = now;
+    if (now - lastSpecialRef.current < 5500) return false;
+    if (st.rockets.some((r) => r.style === "iky" || r.style === "thankYou")) return false;
+    if (st.sparks.some((s) => s.isSpecial || s.isIky)) return false;
+    lastSpecialRef.current = now;
     const { w, h } = sizeRef.current;
-    spawnRocket(st, w, h, zone, "iky");
+    spawnRocket(st, w, h, zone, style);
     return true;
   };
 
@@ -66,10 +66,10 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
       spawnFanVolley(stateRef.current, w, h, "w-lasers");
     }, 80);
 
-    // Show 1 crisp iKY logo early, then periodically in finale waves (never 2 at once)
+    // Show 1 crisp THANK YOU (on back cover) or iKY logo early, then alternate across finale waves
     const tIky = setTimeout(() => {
-      trySpawnIky("any");
-    }, 1600);
+      trySpawnSpecial(allowThankYou ? "thankYou" : "iky", "any");
+    }, allowThankYou ? 1200 : 1600);
 
     let finaleTimer;
     const scheduleFinale = () => {
@@ -78,7 +78,8 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
         if (stateRef.current.sparks.length < 720) {
           FINALE_PRESETS[presetIdx++ % FINALE_PRESETS.length](stateRef.current, w, h);
           if (presetIdx % 2 === 1 || Math.random() < 0.55) {
-            trySpawnIky("any");
+            const nextSpecial = allowThankYou && presetIdx % 2 === 1 ? "thankYou" : "iky";
+            trySpawnSpecial(nextSpecial, "any");
           }
         }
         scheduleFinale();
@@ -119,7 +120,7 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [allowThankYou]);
 
   useEffect(() => {
     if (!burstTrigger) return;
@@ -127,8 +128,8 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
     spawnRocket(stateRef.current, w, h, "left", "goldRain");
     spawnRocket(stateRef.current, w, h, "right", "saturn");
     spawnFanVolley(stateRef.current, w, h, "w-lasers");
-    trySpawnIky("top");
-  }, [burstTrigger]);
+    trySpawnSpecial(allowThankYou ? "thankYou" : "iky", "top");
+  }, [burstTrigger, allowThankYou]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

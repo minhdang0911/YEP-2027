@@ -69,3 +69,10 @@
   place-items: center;
   pointer-events: none;
 }
+
+@media (orientation: portrait) {
+  .env-wax-seal {
+    width: 48px;
+    height: 48px;
+  }
+}

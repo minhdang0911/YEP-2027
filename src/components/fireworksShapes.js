@@ -12,6 +12,7 @@ const IKY_BRAND_SPARKS = ["#22b0ec", "#7c3aed", "#e11d8a", "#ffd56b", "#ffffff"]
 
 let ikyImg = null;
 let cachedIkyPoints = null;
+let cachedThankYouPoints = null;
 
 function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -65,37 +66,75 @@ function makeSpark(opts) {
   return { drag: 0.96, gravity: 0.05, alpha: 1, decay: 0.012, size: 1.8, twinkle: false, holdFrames: 0, split: false, phase: Math.random() * Math.PI * 2, ...opts };
 }
 
-export function detonateIkyShell(state, rocket, w, h) {
-  const pts = getIkySparkPoints();
-  if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
+function getThankYouPoints() {
+  if (cachedThankYouPoints) return cachedThankYouPoints;
+  if (typeof document === "undefined") return [];
+  const W = 192, H = 86;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "800 32px Montserrat, Arial, sans-serif"; ctx.fillText("THANK", W / 2, 24);
+  ctx.font = "800 34px Montserrat, Arial, sans-serif"; ctx.fillText("YOU", W / 2, 60);
 
-  const halfW = Math.min(138, Math.max(82, Math.min(w, h) * 0.165));
+  const img = ctx.getImageData(0, 0, W, H).data;
+  const pts = [];
+  for (let y = 2; y < H - 2; y += 2) {
+    for (let x = 2; x < W - 2; x += 2) {
+      if (img[(y * W + x) * 4 + 3] < 140 || Math.random() > 0.86) continue;
+      const jx = x + (Math.random() - 0.5) * 1.9, jy = y + (Math.random() - 0.5) * 1.9;
+      const color = y < 42 ? (x % 4 === 0 ? "#fff4c2" : "#ffd56b") : (x % 4 === 0 ? "#fde68a" : "#ffffff");
+      pts.push({ nx: (jx - W / 2) / (W / 2), ny: (jy - H / 2) / (W / 2), color });
+    }
+  }
+  cachedThankYouPoints = pts;
+  return pts;
+}
+
+function emitShapedBurst(state, rocket, w, h, pts, { halfW, haloColors, sizeFn, holdFn }) {
   state.blooms.push({ x: rocket.x, y: rocket.y, r: halfW * 1.15, color: "#ffd56b", alpha: 0.55 });
-
-  for (let i = 0; i < 36; i++) {
-    const ang = (i * Math.PI * 2) / 36 + (Math.random() - 0.5) * 0.1;
-    const spd = 3.2 + Math.random() * 3.8;
+  for (let i = 0; i < 32; i++) {
+    const ang = (i * Math.PI * 2) / 32 + (Math.random() - 0.5) * 0.1;
+    const spd = 3.0 + Math.random() * 3.8;
     state.sparks.push(makeSpark({
       x: rocket.x, y: rocket.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
       drag: 0.94, gravity: 0.045, decay: 0.018 + Math.random() * 0.008,
-      color: IKY_BRAND_SPARKS[i % IKY_BRAND_SPARKS.length], size: 1.4, twinkle: true,
+      color: haloColors[i % haloColors.length], size: 1.4, twinkle: true,
     }));
   }
-
   const k = 0.145;
   for (const pt of pts) {
     state.sparks.push(makeSpark({
       x: rocket.x, y: rocket.y,
-      vx: pt.nx * halfW * k + (Math.random() - 0.5) * 0.12,
-      vy: pt.ny * halfW * k + (Math.random() - 0.5) * 0.12,
-      drag: 0.87, gravity: 0.022,
-      holdFrames: pt.kind === "letter" ? 42 : 36,
-      decay: 0.016 + Math.random() * 0.01,
-      color: pt.color,
-      size: pt.kind === "letter" ? 1.45 : pt.kind === "rim" ? 1.2 : 0.8,
-      twinkle: true, isIky: true,
+      vx: pt.nx * halfW * k + (Math.random() - 0.5) * 0.11,
+      vy: pt.ny * halfW * k + (Math.random() - 0.5) * 0.11,
+      drag: 0.87, gravity: 0.02, holdFrames: holdFn(pt),
+      decay: 0.016 + Math.random() * 0.009,
+      color: pt.color, size: sizeFn(pt), twinkle: true, isSpecial: true,
     }));
   }
+}
+
+export function detonateTextShell(state, rocket, w, h) {
+  const pts = getThankYouPoints();
+  if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
+  emitShapedBurst(state, rocket, w, h, pts, {
+    halfW: Math.min(142, Math.max(88, Math.min(w, h) * 0.17)),
+    haloColors: ["#ffd56b", "#ff85a1"],
+    sizeFn: () => 1.38,
+    holdFn: () => 46,
+  });
+}
+
+export function detonateIkyShell(state, rocket, w, h) {
+  const pts = getIkySparkPoints();
+  if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
+  emitShapedBurst(state, rocket, w, h, pts, {
+    halfW: Math.min(138, Math.max(82, Math.min(w, h) * 0.165)),
+    haloColors: IKY_BRAND_SPARKS,
+    sizeFn: (pt) => (pt.kind === "letter" ? 1.45 : pt.kind === "rim" ? 1.2 : 0.8),
+    holdFn: (pt) => (pt.kind === "letter" ? 42 : 36),
+  });
 }
 
 export function spawnCrossetteChildren(state, parent) {

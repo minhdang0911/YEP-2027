@@ -16,6 +16,8 @@
   width: min(70vw, calc(84dvh * 0.798));
   aspect-ratio: 1796 / 2250;
   transform-origin: center top;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 

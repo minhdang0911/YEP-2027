@@ -90,27 +90,6 @@ export const GUEST_LIST = [
     greeting: "Anh Phước",
     defaultTable: "KM",
   },
-  {
-    id: "anh-khoa",
-    label: "14. Anh Khoa",
-    coverTitle: "ANH KHOA",
-    greeting: "Anh Khoa",
-    defaultTable: "KM",
-  },
-  {
-    id: "chi-tram",
-    label: "15. Chị Trâm",
-    coverTitle: "CHỊ TRÂM",
-    greeting: "Chị Trâm",
-    defaultTable: "KM",
-  },
-  {
-    id: "chi-hien",
-    label: "16. Chị Hiền",
-    coverTitle: "CHỊ HIỀN",
-    greeting: "Chị Hiền",
-    defaultTable: "KM",
-  },
 ];
 
 export function findGuestById(id) {

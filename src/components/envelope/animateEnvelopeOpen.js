@@ -14,7 +14,7 @@ export function setupInitialCardInEnvelope(envelopeEl, maskEl, cardEl) {
     top: maskH - envH * 0.84,
     y: 0,
     scale: widthScale,
-    opacity: 1,
+    autoAlpha: 0,
   });
 }
 
@@ -31,6 +31,8 @@ export function playEnvelopeOpenAnimation({
 }) {
   gsap.killTweensOf(envelopeEl);
   gsap.set(envelopeEl, { y: 0, rotation: 0, scale: 1 });
+  setupInitialCardInEnvelope(envelopeEl, maskEl, cardEl);
+  gsap.set(cardEl, { autoAlpha: 1 });
 
   const envRect = envelopeEl.getBoundingClientRect();
   const envW = envelopeEl.offsetWidth || 440;

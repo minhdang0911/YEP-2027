@@ -100,7 +100,7 @@ export default function CheckinPage() {
 
   return (
     <div style={{ position: "relative", width: "100vw", height: "100dvh", overflow: "hidden", background: "#071024" }}>
-      <audio ref={audioRef} src="/media/musicc.mp3" autoPlay loop preload="auto" />
+      <audio ref={audioRef} src="/media/musiccc.mp3" autoPlay loop preload="auto" />
 
       {phase === "envelope" && (
         <EnvelopeHero

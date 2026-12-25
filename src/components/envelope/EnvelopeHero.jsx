@@ -3,6 +3,7 @@ import gsap from "gsap";
 import heroTetFrame from "../../assets/hero-tet-frame.webp";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import ConfettiCanvas from "../ConfettiCanvas";
+import FireworksCanvas from "../FireworksCanvas";
 import IkyLogoMark from "../IkyLogoMark";
 import IkyQrCanvas from "../IkyQrCanvas";
 import HeroGalaOverlay from "./HeroGalaOverlay";
@@ -129,6 +130,7 @@ export default function EnvelopeHero({
           <img src={heroTetDesktop} alt="" className="hero-frame-bg" aria-hidden="true" />
         </picture>
         <HeroGalaOverlay />
+        <FireworksCanvas burstTrigger={burstCount} />
         <ConfettiCanvas burstTrigger={burstCount} />
 
         <div className="hero-content-layer">

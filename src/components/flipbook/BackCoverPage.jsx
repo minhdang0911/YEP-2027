@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import bgTetGif from "../../assets/bg-tet-2027.webp";
+import FireworksCanvas from "../FireworksCanvas";
 import StylizedArrow from "./StylizedArrow";
 import BackCoverFallbackSvg from "./BackCoverFallbackSvg";
 
@@ -18,6 +19,7 @@ export default function BackCoverPage({ guestGreeting, thanksImage, onPrev }) {
       <img src={heroTetDesktop} alt="" className="stage-ambient-img" aria-hidden="true" />
       <img src={bgTetGif} alt="" className="stage-ambient-gif" aria-hidden="true" />
       <div className="stage-ambient-vignette" />
+      <FireworksCanvas className="backcover-fireworks-canvas" />
 
       <div className="card-with-cue">
         <button type="button" className="card-side-cue left" onClick={onPrev}>

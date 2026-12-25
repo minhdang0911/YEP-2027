@@ -21,11 +21,6 @@
   width: 100%;
   height: 100%;
   display: block;
-  animation: drumRotate 160s linear infinite;
-}
-
-@keyframes drumRotate {
-  to { transform: rotate(360deg); }
 }
 
 /* ================= PHÁO HOA NÉT MẢNH ÁNH VÀNG KIM ================= */

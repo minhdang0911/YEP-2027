@@ -166,7 +166,7 @@ export default function EnvelopeHero({
             <div className="hero-event-tag">YEAR END PARTY 2026</div>
             <div
               className={`hero-guest-script${
-                guestGreeting.length > 22 ||
+                guestGreeting.length >= 18 ||
                 (guestGreeting.length > 2 && guestGreeting === guestGreeting.toUpperCase())
                   ? " is-company-name"
                   : ""

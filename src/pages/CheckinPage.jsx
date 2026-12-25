@@ -65,30 +65,40 @@ export default function CheckinPage() {
     if (!audio) return;
     audio.volume = 0.75;
 
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("touchstart", unlock);
+      window.removeEventListener("touchend", unlock);
+      window.removeEventListener("click", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+
     const tryPlay = () => {
       const p = audio.play();
-      if (p && typeof p.catch === "function") p.catch(() => { });
+      if (p && typeof p.then === "function") {
+        p.then(cleanup).catch(() => { });
+      } else if (!audio.paused) {
+        cleanup();
+      }
     };
 
     tryPlay();
 
     const unlock = () => {
       if (audio.paused) tryPlay();
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("keydown", unlock);
+      else cleanup();
     };
 
     window.addEventListener("pointerdown", unlock, { passive: true });
     window.addEventListener("touchstart", unlock, { passive: true });
+    window.addEventListener("touchend", unlock, { passive: true });
+    window.addEventListener("click", unlock, { passive: true });
     window.addEventListener("keydown", unlock, { passive: true });
 
     return () => {
       audio.pause();
       audio.currentTime = 0;
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("keydown", unlock);
+      cleanup();
     };
   }, []);
 
@@ -100,7 +110,7 @@ export default function CheckinPage() {
 
   return (
     <div style={{ position: "relative", width: "100vw", height: "100dvh", overflow: "hidden", background: "#071024" }}>
-      <audio ref={audioRef} src="/media/musiccc.mp3" autoPlay loop preload="auto" />
+      <audio ref={audioRef} src="/media/musiccc.mp3" autoPlay loop preload="auto" playsInline />
 
       {phase === "envelope" && (
         <EnvelopeHero

@@ -28,6 +28,7 @@ export default function EnvelopeHero({
   const [burstCount, setBurstCount] = useState(0);
 
   const stageRef = useRef(null);
+  const frameRef = useRef(null);
   const headerRef = useRef(null);
   const envelopeRef = useRef(null);
   const flapRef = useRef(null);
@@ -37,12 +38,12 @@ export default function EnvelopeHero({
   const hintRef = useRef(null);
   const tlRef = useRef(null);
   const doneRef = useRef(false);
-  const dragXRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, startAt: 0, lastDx: 0, lockedHorizontal: null });
 
   const finishToNext = useCallback(() => {
     if (doneRef.current) return;
     doneRef.current = true;
-    gsap.to(stageRef.current, { opacity: 0, duration: 0.45, ease: "power2.inOut", onComplete });
+    gsap.to(frameRef.current || stageRef.current, { rotateY: -90, opacity: 0.25, scale: 0.95, transformOrigin: "left center", duration: 0.28, ease: "power2.in", onComplete });
   }, [onComplete]);
 
   useEffect(() => {
@@ -78,14 +79,10 @@ export default function EnvelopeHero({
 
   useEffect(() => {
     if (!isExpanded) return;
-    const delay = 5000 + Math.random() * 3000;
-    const timer = setTimeout(finishToNext, delay);
-    const onKey = (e) => { if (e.key === "ArrowRight") finishToNext(); };
+    const timer = setTimeout(finishToNext, 5000 + Math.random() * 3000);
+    const onKey = (e) => e.key === "ArrowRight" && finishToNext();
     window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => { clearTimeout(timer); window.removeEventListener("keydown", onKey); };
   }, [isExpanded, finishToNext]);
 
   const handleOpen = () => {
@@ -107,24 +104,55 @@ export default function EnvelopeHero({
     });
   };
 
-  const onSwipeStart = (x) => { if (isExpanded) dragXRef.current = x; };
-  const onSwipeEnd = (x) => {
-    if (!isExpanded || dragXRef.current === null) return;
-    const dx = x - dragXRef.current;
-    dragXRef.current = null;
-    if (dx < -48) finishToNext();
+  const onSwipeStart = (x, y) => {
+    if (!isExpanded || doneRef.current) return;
+    dragRef.current = { active: true, startX: x, startY: y, startAt: Date.now(), lastDx: 0, lockedHorizontal: null };
+  };
+  const onSwipeMove = (x, y) => {
+    const d = dragRef.current;
+    if (!d.active || !isExpanded || !frameRef.current || doneRef.current) return;
+    const dx = x - d.startX;
+    const dy = y - d.startY;
+    if (d.lockedHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      d.lockedHorizontal = Math.abs(dx) >= Math.abs(dy);
+    }
+    if (!d.lockedHorizontal) return;
+    const effectiveDx = dx > 0 ? dx * 0.18 : dx;
+    d.lastDx = effectiveDx;
+    const ratio = Math.max(-1, Math.min(1, effectiveDx / (window.innerWidth * 0.6)));
+    gsap.set(frameRef.current, {
+      rotateY: ratio * 55,
+      scale: 1 - Math.abs(ratio) * 0.05,
+      opacity: 1 - Math.abs(ratio) * 0.25,
+      transformOrigin: effectiveDx < 0 ? "left center" : "right center",
+    });
+  };
+  const onSwipeEnd = () => {
+    const d = dragRef.current;
+    if (!d.active) return;
+    d.active = false;
+    const quickFlick = d.lastDx < -16 && Date.now() - d.startAt < 280;
+    if (d.lastDx < -28 || quickFlick) {
+      finishToNext();
+    } else if (frameRef.current && !doneRef.current) {
+      gsap.to(frameRef.current, { rotateY: 0, scale: 1, opacity: 1, duration: 0.26, ease: "power2.out", clearProps: "transform" });
+    }
   };
 
   return (
     <div
       ref={stageRef}
       className="hero-invite-backdrop"
-      onTouchStart={(e) => onSwipeStart(e.touches[0].clientX)}
-      onTouchEnd={(e) => onSwipeEnd(e.changedTouches[0].clientX)}
-      onMouseDown={(e) => onSwipeStart(e.clientX)}
-      onMouseUp={(e) => onSwipeEnd(e.clientX)}
+      onTouchStart={(e) => onSwipeStart(e.touches[0].clientX, e.touches[0].clientY)}
+      onTouchMove={(e) => onSwipeMove(e.touches[0].clientX, e.touches[0].clientY)}
+      onTouchEnd={onSwipeEnd}
+      onTouchCancel={onSwipeEnd}
+      onMouseDown={(e) => e.button === 0 && onSwipeStart(e.clientX, e.clientY)}
+      onMouseMove={(e) => onSwipeMove(e.clientX, e.clientY)}
+      onMouseUp={onSwipeEnd}
+      onMouseLeave={onSwipeEnd}
     >
-      <div className="hero-invite-card-frame">
+      <div ref={frameRef} className="hero-invite-card-frame">
         <picture className="hero-frame-picture">
           <source media="(orientation: portrait)" srcSet={heroTetFrame} />
           <img src={heroTetDesktop} alt="" className="hero-frame-bg" aria-hidden="true" />

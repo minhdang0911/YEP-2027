@@ -4,7 +4,11 @@
   z-index: 20;
   display: flex;
   justify-content: center;
+  perspective: 1800px;
   background: #060e20;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hero-invite-card-frame {

@@ -6,6 +6,7 @@
   height: 100dvh;
   transform: translateX(-50%);
   overflow: hidden;
+  perspective: 1800px;
   z-index: 2;
   pointer-events: none;
 }

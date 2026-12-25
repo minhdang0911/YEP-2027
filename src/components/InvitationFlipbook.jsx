@@ -20,7 +20,30 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, t
 
   const pageRef = useRef(null);
   const isFlippingRef = useRef(false);
-  const dragRef = useRef({ active: false, startX: 0, startY: 0, lastDx: 0, lockedHorizontal: null });
+  const dragRef = useRef({ active: false, startX: 0, startY: 0, startAt: 0, lastDx: 0, lockedHorizontal: null });
+
+  // Nối tiếp nửa sau của cú lật trang 3D từ màn mở phong bì sang Sơ đồ bàn
+  useEffect(() => {
+    if (!pageRef.current) return;
+    isFlippingRef.current = true;
+    setIsFlipping(true);
+    gsap.fromTo(
+      pageRef.current,
+      { rotateY: 90, opacity: 0.25, scale: 0.95, transformOrigin: "right center" },
+      {
+        rotateY: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.36,
+        ease: "power2.out",
+        clearProps: "transform",
+        onComplete: () => {
+          isFlippingRef.current = false;
+          setIsFlipping(false);
+        },
+      }
+    );
+  }, []);
 
   const ensurePageReady = (idx) => {
     if (idx === 0) return preloadImages([coverImage]);
@@ -94,16 +117,16 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, t
   }, [pageIdx]);
 
   const onDragStart = (clientX, clientY) => {
-    if (isFlipping) return;
-    dragRef.current = { active: true, startX: clientX, startY: clientY, lastDx: 0, lockedHorizontal: null };
+    if (isFlippingRef.current) return;
+    dragRef.current = { active: true, startX: clientX, startY: clientY, startAt: Date.now(), lastDx: 0, lockedHorizontal: null };
   };
 
   const onDragMove = (clientX, clientY) => {
     const d = dragRef.current;
-    if (!d.active || isFlipping || !pageRef.current) return;
+    if (!d.active || isFlippingRef.current || !pageRef.current) return;
     const dx = clientX - d.startX;
     const dy = clientY - d.startY;
-    if (d.lockedHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+    if (d.lockedHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
       d.lockedHorizontal = Math.abs(dx) >= Math.abs(dy);
     }
     if (!d.lockedHorizontal) return;
@@ -111,7 +134,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, t
     const blocked = (pageIdx === 0 && dx > 0) || (pageIdx === 2 && dx < 0);
     const effectiveDx = blocked ? dx * 0.18 : dx;
     d.lastDx = effectiveDx;
-    const ratio = Math.max(-1, Math.min(1, effectiveDx / (window.innerWidth * 0.65)));
+    const ratio = Math.max(-1, Math.min(1, effectiveDx / (window.innerWidth * 0.6)));
 
     gsap.set(pageRef.current, {
       rotateY: ratio * 55,
@@ -125,8 +148,9 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, t
     const d = dragRef.current;
     if (!d.active) return;
     d.active = false;
-    if (d.lastDx < -48 && pageIdx < 2) completeFlipTo(pageIdx + 1, 1);
-    else if (d.lastDx > 48 && pageIdx > 0) completeFlipTo(pageIdx - 1, -1);
+    const quick = Date.now() - d.startAt < 280;
+    if ((d.lastDx < -28 || (quick && d.lastDx < -16)) && pageIdx < 2) completeFlipTo(pageIdx + 1, 1);
+    else if ((d.lastDx > 28 || (quick && d.lastDx > 16)) && pageIdx > 0) completeFlipTo(pageIdx - 1, -1);
     else if (pageRef.current) {
       gsap.to(pageRef.current, { rotateY: 0, scale: 1, opacity: 1, duration: 0.28, ease: "power2.out", clearProps: "transform" });
     }
@@ -138,7 +162,8 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, t
       onTouchStart={(e) => onDragStart(e.touches[0].clientX, e.touches[0].clientY)}
       onTouchMove={(e) => onDragMove(e.touches[0].clientX, e.touches[0].clientY)}
       onTouchEnd={onDragEnd}
-      onMouseDown={(e) => onDragStart(e.clientX, e.clientY)}
+      onTouchCancel={onDragEnd}
+      onMouseDown={(e) => e.button === 0 && onDragStart(e.clientX, e.clientY)}
       onMouseMove={(e) => onDragMove(e.clientX, e.clientY)}
       onMouseUp={onDragEnd}
       onMouseLeave={onDragEnd}

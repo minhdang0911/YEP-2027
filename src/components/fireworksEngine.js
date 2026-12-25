@@ -3,13 +3,13 @@ import { detonateIkyShell, detonateStandardShell, detonateTextShell, spawnCrosse
 const STYLES = ["willow", "peony", "flower5", "saturn", "crossette", "spiral", "goldRain", "storm"];
 let styleCursor = 0;
 
-export function spawnRocket(state, w, h, zone = "any", forceStyle = null) {
+export function spawnRocket(state, w, h, zone = "any", forceStyle = null, clearCenter = false) {
   const isCompact = w < 760;
   const style = forceStyle || STYLES[styleCursor++ % STYLES.length];
   const isSpecial = style === "iky" || style === "thankYou";
 
   let tx;
-  if (style === "thankYou") {
+  if (style === "thankYou" || (style === "iky" && clearCenter)) {
     tx = isCompact ? w * 0.5 : zone === "left" ? w * 0.17 : zone === "right" ? w * 0.83 : w * (Math.random() < 0.5 ? 0.17 : 0.83);
   } else if (style === "iky") {
     tx = zone === "left" ? w * 0.25 : zone === "right" ? w * 0.75 : w * (isCompact ? 0.5 : Math.random() < 0.5 ? 0.24 : 0.76);
@@ -24,7 +24,7 @@ export function spawnRocket(state, w, h, zone = "any", forceStyle = null) {
     tx = r < 0.42 ? w * (0.1 + Math.random() * 0.24) : r < 0.84 ? w * (0.66 + Math.random() * 0.24) : w * (0.32 + Math.random() * 0.36);
   }
 
-  const ty = style === "thankYou"
+  const ty = style === "thankYou" || (style === "iky" && clearCenter)
     ? h * (isCompact ? 0.115 : 0.25)
     : isSpecial
       ? h * (isCompact ? 0.2 : 0.24)

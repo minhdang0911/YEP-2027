@@ -1,17 +1,24 @@
-.backcover-stage {
-  background: radial-gradient(circle at 50% 42%, #132c66 0%, #09183a 62%, #050d20 100%);
+.gala-card-stage {
+  background: #0d214f;
 }
 
-.backcover-stage .stage-ambient-img {
-  opacity: 0.34;
-  filter: blur(2px) saturate(1.1);
+.gala-card-stage .stage-ambient-img {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  object-fit: fill;
 }
 
-.backcover-stage .backcover-fireworks-canvas {
+.gala-card-stage .stage-ambient-vignette,
+.gala-card-stage .stage-ambient-gif {
+  display: none;
+}
+
+.gala-card-stage .backcover-fireworks-canvas {
   z-index: 2;
 }
 
-.backcover-stage .confetti-canvas {
+.gala-card-stage .confetti-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -20,25 +27,25 @@
   pointer-events: none;
 }
 
-.backcover-stage .card-with-cue {
+.gala-card-stage .card-with-cue {
   z-index: 5;
 }
 
-.backcover-gold-frame {
-  border: 1px solid rgba(243, 210, 133, 0.42);
-  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72), 0 0 38px rgba(243, 210, 133, 0.14);
+.gala-gold-card {
+  border: 1px solid rgba(243, 210, 133, 0.45);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72), 0 0 38px rgba(243, 210, 133, 0.16);
 }
 
-.backcover-shimmer {
+.gala-card-shimmer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     115deg,
     transparent 30%,
-    rgba(255, 244, 194, 0.16) 48%,
-    rgba(255, 255, 255, 0.22) 50%,
-    rgba(255, 244, 194, 0.12) 52%,
+    rgba(255, 244, 194, 0.14) 48%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 244, 194, 0.1) 52%,
     transparent 70%
   );
   transform: translateX(-120%);

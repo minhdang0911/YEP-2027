@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
+import heroTetFrame from "../../assets/hero-tet-frame.webp";
 import bgTetGif from "../../assets/bg-tet-2027.webp";
 import HeroGalaOverlay from "../envelope/HeroGalaOverlay";
 import ConfettiCanvas from "../ConfettiCanvas";
@@ -18,12 +19,15 @@ export default function BackCoverPage({ guestGreeting, thanksImage, onPrev }) {
   const showAdobeImage = Boolean(thanksImage && !imgFailed);
 
   return (
-    <div className="standalone-cover-stage backcover-stage">
-      <img src={heroTetDesktop} alt="" className="stage-ambient-img" aria-hidden="true" />
+    <div className="standalone-cover-stage gala-card-stage">
+      <picture className="hero-frame-picture" aria-hidden="true">
+        <source media="(orientation: portrait)" srcSet={heroTetFrame} />
+        <img src={heroTetDesktop} alt="" className="stage-ambient-img" draggable={false} />
+      </picture>
       <img src={bgTetGif} alt="" className="stage-ambient-gif" aria-hidden="true" />
       <div className="stage-ambient-vignette" />
       <HeroGalaOverlay />
-      <FireworksCanvas className="backcover-fireworks-canvas" allowThankYou />
+      <FireworksCanvas className="backcover-fireworks-canvas" allowThankYou clearCenter />
       <ConfettiCanvas />
 
       <div className="card-with-cue">
@@ -32,7 +36,7 @@ export default function BackCoverPage({ guestGreeting, thanksImage, onPrev }) {
           <span className="cue-text">Xem lại sơ đồ</span>
         </button>
 
-        <div className="standalone-backcover-card backcover-gold-frame">
+        <div className="standalone-backcover-card gala-gold-card">
           {showAdobeImage ? (
             <img
               src={thanksImage}
@@ -46,7 +50,7 @@ export default function BackCoverPage({ guestGreeting, thanksImage, onPrev }) {
           ) : (
             <BackCoverFallbackSvg guestGreeting={guestGreeting} />
           )}
-          <div className="backcover-shimmer" aria-hidden="true" />
+          <div className="gala-card-shimmer" aria-hidden="true" />
         </div>
       </div>
     </div>

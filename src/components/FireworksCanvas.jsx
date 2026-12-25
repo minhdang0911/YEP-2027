@@ -21,7 +21,7 @@ const FINALE_PRESETS = [
   },
 ];
 
-export default function FireworksCanvas({ burstTrigger = 0, className = "fireworks-canvas", allowThankYou = false }) {
+export default function FireworksCanvas({ burstTrigger = 0, className = "fireworks-canvas", allowThankYou = false, clearCenter = false }) {
   const canvasRef = useRef(null);
   const stateRef = useRef({ rockets: [], sparks: [], blooms: [] });
   const sizeRef = useRef({ w: 0, h: 0 });
@@ -35,7 +35,7 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
     if (st.sparks.some((s) => s.isSpecial || s.isIky)) return false;
     lastSpecialRef.current = now;
     const { w, h } = sizeRef.current;
-    spawnRocket(st, w, h, zone, style);
+    spawnRocket(st, w, h, zone, style, clearCenter);
     return true;
   };
 
@@ -120,7 +120,7 @@ export default function FireworksCanvas({ burstTrigger = 0, className = "firewor
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [allowThankYou]);
+  }, [allowThankYou, clearCenter]);
 
   useEffect(() => {
     if (!burstTrigger) return;

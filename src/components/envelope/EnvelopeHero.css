@@ -50,8 +50,10 @@
 
 @media (orientation: portrait) {
   .hero-content-layer {
-    justify-content: flex-start;
-    padding-top: max(68px, 9dvh);
+    justify-content: center;
+    padding-top: clamp(92px, 16dvh, 175px);
+    padding-bottom: clamp(82px, 13dvh, 145px);
+    gap: clamp(14px, 2.8dvh, 28px);
   }
 }
 

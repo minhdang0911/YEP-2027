@@ -37,12 +37,10 @@
 .stage-ambient-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(243, 210, 133, 0.14) 0%,
-    rgba(7, 16, 36, 0.55) 55%,
-    rgba(4, 10, 24, 0.85) 100%
-  );
+  background: radial-gradient(circle at 50% 50%,
+      rgba(243, 210, 133, 0.14) 0%,
+      rgba(7, 16, 36, 0.55) 55%,
+      rgba(4, 10, 24, 0.85) 100%);
   pointer-events: none;
 }
 
@@ -57,9 +55,9 @@
 .standalone-cover-card,
 .standalone-backcover-card {
   position: relative;
-  height: min(86dvh, calc(90vw / 0.795));
+  height: min(86dvh, calc(90vw / 0.798));
   width: auto;
-  aspect-ratio: 1216 / 1530;
+  aspect-ratio: 1796 / 2250;
   max-width: 90vw;
   border-radius: 8px;
   overflow: hidden;
@@ -76,10 +74,10 @@
 
 .cover-qr-slot {
   position: absolute;
-  left: 52.88%;
-  top: 81.74%;
-  width: 10.94%;
-  height: 8.7%;
+  left: 53.06%;
+  top: 82.04%;
+  width: 11.08%;
+  height: 8.85%;
   background: #ffffff;
   padding: 0;
   display: flex;
@@ -105,18 +103,12 @@
   animation: cueFloat 2s ease-in-out infinite;
 }
 
-.card-side-cue.right { left: calc(100% + 20px); }
-.card-side-cue.left { right: calc(100% + 20px); }
-
-.cue-text {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 14px;
-  color: #fde68a;
-  white-space: nowrap;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+.card-side-cue.right {
+  left: calc(100% + 20px);
 }
 
+.card-side-cue.left { right: calc(100% + 20px); }
+.cue-text { font-family: "Playfair Display", serif; font-style: italic; font-size: 14px; color: #fde68a; white-space: nowrap; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
 .stylized-arrow.left { transform: scaleX(-1); }
 
 @keyframes cueFloat {
@@ -124,7 +116,7 @@
   50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 920px), (orientation: portrait) {
   .card-side-cue.right,
   .card-side-cue.left {
     top: calc(100% + 10px);
@@ -211,26 +203,29 @@
   background: linear-gradient(90deg, transparent, #e5be62, transparent);
 }
 
-.bc-guest { font-family: "Cormorant Garamond", serif; font-size: clamp(18px, 3vw, 25px); line-height: 1.25; max-width: 92%; font-weight: 700; color: #ffffff; }
-.bc-message { margin: 0; font-size: 14.5px; line-height: 1.65; color: #e2e8f0; max-width: 350px; }
-
-.bc-footer-actions { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-
-.bc-maps-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f8e396 0%, #e5be62 100%);
-  color: #132552;
-  font-size: 12.5px;
+.bc-guest {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(18px, 3vw, 25px);
+  line-height: 1.25;
+  max-width: 92%;
   font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, filter 0.15s ease;
+  color: #ffffff;
 }
 
-.bc-maps-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.bc-message {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #e2e8f0;
+  max-width: 350px;
+}
 
-.bc-pill { padding: 5px 18px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; font-size: 12px; font-style: italic; color: #f8fafc; }
+.bc-pill {
+  margin-top: auto;
+  padding: 5px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: italic;
+  color: #f8fafc;
+}

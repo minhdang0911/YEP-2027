@@ -30,6 +30,7 @@ export default function CheckinPage() {
 
   const guestId = matchedGuest ? matchedGuest.id : table === "KA" ? "kien-an" : "lipers";
   const coverImage = `/covers/${guestId}.webp`;
+  const thanksImage = `/thanks/${guestId}.webp`;
 
   const qrUrl =
     typeof window !== "undefined" ? window.location.href : `/checkin?table=${table}`;
@@ -56,8 +57,8 @@ export default function CheckinPage() {
           ? mobileMap01
           : map01;
 
-    preloadImages([coverImage, mapSrc, ledYepBg, ikyLogo, heroTetDesktop, bgTetWebp]);
-  }, [coverImage, table]);
+    preloadImages([coverImage, thanksImage, mapSrc, ledYepBg, ikyLogo, heroTetDesktop, bgTetWebp]);
+  }, [coverImage, thanksImage, table]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -105,6 +106,8 @@ export default function CheckinPage() {
         <EnvelopeHero
           table={table}
           guestGreeting={guestGreeting}
+          coverImage={coverImage}
+          qrUrl={qrUrl}
           onAudioStart={ensureAudio}
           onComplete={() => setPhase("book")}
         />
@@ -115,6 +118,7 @@ export default function CheckinPage() {
           table={table}
           guestGreeting={guestGreeting}
           coverImage={coverImage}
+          thanksImage={thanksImage}
           qrUrl={qrUrl}
         />
       )}

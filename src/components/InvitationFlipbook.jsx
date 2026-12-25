@@ -14,8 +14,8 @@ import "./InvitationFlipbook.css";
 import "./flipbook/FlipbookCovers.css";
 import "./flipbook/SeatingMapPage.css";
 
-export default function InvitationFlipbook({ table, guestGreeting, coverImage, qrUrl }) {
-  const [pageIdx, setPageIdx] = useState(0); // 0: Bìa đầu, 1: Sơ đồ, 2: Bìa cuối
+export default function InvitationFlipbook({ table, guestGreeting, coverImage, thanksImage, qrUrl }) {
+  const [pageIdx, setPageIdx] = useState(1); // Bắt đầu trực tiếp ở Sơ đồ (bìa thiệp đã mở từ phong bì)
   const [isFlipping, setIsFlipping] = useState(false);
 
   const pageRef = useRef(null);
@@ -29,6 +29,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
       const mapSrc = table === "KA" ? (isPortrait ? mobileMap02 : map02) : isPortrait ? mobileMap01 : map01;
       return preloadImages([mapSrc, ledYepBg, ikyLogo]);
     }
+    if (idx === 2) return preloadImages([thanksImage]);
     return Promise.resolve();
   };
 
@@ -81,16 +82,14 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Tự động lật trang: bìa đầu -> sơ đồ sau 5-8s random; sơ đồ -> bìa cảm ơn sau 20s
+  // Tự động lật từ sơ đồ bàn (trang 1) sang thư cảm ơn (trang 2) sau 20s
   useEffect(() => {
-    if (pageIdx !== 0 && pageIdx !== 1) return;
-    const delay = pageIdx === 0 ? 5000 + Math.random() * 3000 : 20000;
-    const nextIdx = pageIdx + 1;
+    if (pageIdx !== 1) return;
     const timer = setTimeout(() => {
       if (!isFlippingRef.current && !dragRef.current.active) {
-        completeFlipTo(nextIdx, 1);
+        completeFlipTo(2, 1);
       }
-    }, delay);
+    }, 20000);
     return () => clearTimeout(timer);
   }, [pageIdx]);
 
@@ -166,6 +165,7 @@ export default function InvitationFlipbook({ table, guestGreeting, coverImage, q
           <BackCoverPage
             table={table}
             guestGreeting={guestGreeting}
+            thanksImage={thanksImage}
             onPrev={() => goToPage(1)}
           />
         )}

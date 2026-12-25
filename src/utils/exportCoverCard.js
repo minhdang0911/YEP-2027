@@ -1,8 +1,8 @@
 import { renderIkyQrToCanvas } from "./renderIkyQr";
 
 /**
- * Composite the guest invitation cover image with a crisp 2x HD QR code
- * into a single downloadable PNG file so small card QR codes scan effortlessly.
+ * Composite the guest invitation cover image with a crisp QR code
+ * into a single downloadable PNG file.
  */
 export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, filename }) {
   if ((!qrValue && !qrCanvas) || !coverSrc) return;
@@ -15,9 +15,12 @@ export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, file
     img.src = coverSrc;
   });
 
-  const scale = 2;
-  const w = (coverImg.naturalWidth || 1216) * scale;
-  const h = (coverImg.naturalHeight || 1528) * scale;
+  const baseW = coverImg.naturalWidth || 1796;
+  const baseH = coverImg.naturalHeight || 2250;
+  const isAdobeHiRes = baseW >= 1600;
+  const scale = isAdobeHiRes ? 1 : 2;
+  const w = baseW * scale;
+  const h = baseH * scale;
 
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -28,16 +31,15 @@ export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, file
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(coverImg, 0, 0, w, h);
 
-  // Exact white QR slot matching FlipbookCovers.css (.cover-qr-slot)
-  const slotX = Math.round(w * 0.5288);
-  const slotY = Math.round(h * 0.8174);
-  const slotW = Math.round(w * 0.1094);
-  const slotH = Math.round(h * 0.087);
+  // Exact white QR slot matching Adobe 1796x2250 or legacy 1216x1528 cards
+  const slotX = Math.round(w * (isAdobeHiRes ? 0.5306 : 0.5288));
+  const slotY = Math.round(h * (isAdobeHiRes ? 0.8204 : 0.8174));
+  const slotW = Math.round(w * (isAdobeHiRes ? 0.1108 : 0.1094));
+  const slotH = Math.round(h * (isAdobeHiRes ? 0.0885 : 0.087));
 
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(slotX, slotY, slotW, slotH);
 
-  // Built-in marginModules = 1.4 provides clean quiet zone without double padding
   const qrSize = Math.min(slotW, slotH);
   const qrX = slotX + Math.round((slotW - qrSize) / 2);
   const qrY = slotY + Math.round((slotH - qrSize) / 2);

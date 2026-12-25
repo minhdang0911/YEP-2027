@@ -1,34 +1,54 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import heroTetFrame from "../../assets/hero-tet-frame.webp";
 import heroTetDesktop from "../../assets/hero-tet-desktop.webp";
 import ConfettiCanvas from "../ConfettiCanvas";
 import IkyLogoMark from "../IkyLogoMark";
-import EnvelopeInnerCard from "./EnvelopeInnerCard";
+import IkyQrCanvas from "../IkyQrCanvas";
 import HeroGalaOverlay from "./HeroGalaOverlay";
+import StylizedArrow from "../flipbook/StylizedArrow";
+import { playEnvelopeOpenAnimation, setupInitialCardInEnvelope } from "./animateEnvelopeOpen";
 import "./EnvelopeHero.css";
 import "./EnvelopeCard.css";
+import "../flipbook/FlipbookCovers.css";
 
 const DATE_CHARS = "20.01.2027".split("");
 
-export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onComplete }) {
+export default function EnvelopeHero({
+  table,
+  guestGreeting,
+  coverImage,
+  qrUrl,
+  onAudioStart,
+  onComplete,
+}) {
   const [isOpening, setIsOpening] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [burstCount, setBurstCount] = useState(0);
 
   const stageRef = useRef(null);
   const headerRef = useRef(null);
   const envelopeRef = useRef(null);
   const flapRef = useRef(null);
+  const maskRef = useRef(null);
   const cardRef = useRef(null);
   const sealRef = useRef(null);
   const hintRef = useRef(null);
   const tlRef = useRef(null);
+  const doneRef = useRef(false);
+  const dragXRef = useRef(null);
+
+  const finishToNext = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    gsap.to(stageRef.current, { opacity: 0, duration: 0.45, ease: "power2.inOut", onComplete });
+  }, [onComplete]);
 
   useEffect(() => {
-    if (!stageRef.current) return;
+    if (!stageRef.current || !cardRef.current || !envelopeRef.current || !maskRef.current) return;
     const ctx = gsap.context(() => {
       gsap.set(flapRef.current, { rotateX: 0, zIndex: 4 });
-      gsap.set(cardRef.current, { y: 12, scale: 0.96, opacity: 1 });
+      setupInitialCardInEnvelope(envelopeRef.current, maskRef.current, cardRef.current);
       gsap.set(sealRef.current, { scale: 1, opacity: 1 });
       gsap.set(hintRef.current, { opacity: 1, y: 0 });
       gsap.set(envelopeRef.current, { y: 0, opacity: 1 });
@@ -41,7 +61,6 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
         { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.055, ease: "back.out(1.7)" }
       );
 
-      // Hiệu ứng nhấp nhô & lắc rõ hơn thu hút bấm mở thiệp
       const idleTl = gsap.timeline({ repeat: -1, repeatDelay: 0.45 });
       idleTl
         .to(envelopeRef.current, { y: -10, scale: 1.03, rotation: -5, duration: 0.28, ease: "sine.inOut" })
@@ -54,59 +73,62 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => () => tlRef.current?.kill(), []);
+
   useEffect(() => {
-    return () => tlRef.current?.kill();
-  }, []);
+    if (!isExpanded) return;
+    const delay = 5000 + Math.random() * 3000;
+    const timer = setTimeout(finishToNext, delay);
+    const onKey = (e) => { if (e.key === "ArrowRight") finishToNext(); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isExpanded, finishToNext]);
 
   const handleOpen = () => {
-    if (isOpening) return;
+    if (isOpening || !cardRef.current || !envelopeRef.current) return;
     setIsOpening(true);
     setBurstCount((c) => c + 1);
     onAudioStart?.();
 
-    gsap.killTweensOf(envelopeRef.current);
-    gsap.set(envelopeRef.current, { rotation: 0, scale: 1 });
+    tlRef.current = playEnvelopeOpenAnimation({
+      stageEl: stageRef.current,
+      headerEl: headerRef.current,
+      envelopeEl: envelopeRef.current,
+      maskEl: maskRef.current,
+      flapEl: flapRef.current,
+      cardEl: cardRef.current,
+      sealEl: sealRef.current,
+      hintEl: hintRef.current,
+      onExpanded: () => setIsExpanded(true),
+    });
+  };
 
-    const tl = gsap.timeline({ onComplete });
-    tlRef.current = tl;
-
-    tl.to([hintRef.current, sealRef.current], {
-      opacity: 0,
-      scale: 0.75,
-      duration: 0.35,
-      ease: "power2.in",
-    })
-      .to(
-        flapRef.current,
-        {
-          rotateX: 180,
-          duration: 0.75,
-          ease: "power2.inOut",
-          onUpdate: function () {
-            if (this.progress() >= 0.45 && flapRef.current) {
-              flapRef.current.style.zIndex = "1";
-            }
-          },
-        },
-        0.1
-      )
-      .to(cardRef.current, { y: -38, duration: 0.7, ease: "power2.out" }, 0.35)
-      .to(headerRef.current, { opacity: 0.15, y: -16, duration: 0.9, ease: "power2.out" }, 1.05)
-      .to(cardRef.current, { y: -148, scale: 1.05, duration: 1.4, ease: "power3.out" }, 1.05)
-      .to(envelopeRef.current, { y: 62, duration: 1.4, ease: "power3.out" }, 1.05)
-      .to(stageRef.current, { opacity: 0, duration: 0.55, ease: "power2.inOut" }, "+=2.0");
+  const onSwipeStart = (x) => { if (isExpanded) dragXRef.current = x; };
+  const onSwipeEnd = (x) => {
+    if (!isExpanded || dragXRef.current === null) return;
+    const dx = x - dragXRef.current;
+    dragXRef.current = null;
+    if (dx < -48) finishToNext();
   };
 
   return (
-    <div ref={stageRef} className="hero-invite-backdrop">
+    <div
+      ref={stageRef}
+      className="hero-invite-backdrop"
+      onTouchStart={(e) => onSwipeStart(e.touches[0].clientX)}
+      onTouchEnd={(e) => onSwipeEnd(e.changedTouches[0].clientX)}
+      onMouseDown={(e) => onSwipeStart(e.clientX)}
+      onMouseUp={(e) => onSwipeEnd(e.clientX)}
+    >
       <div className="hero-invite-card-frame">
         <picture className="hero-frame-picture">
           <source media="(orientation: portrait)" srcSet={heroTetFrame} />
           <img src={heroTetDesktop} alt="" className="hero-frame-bg" aria-hidden="true" />
         </picture>
-
         <HeroGalaOverlay />
-
         <ConfettiCanvas burstTrigger={burstCount} />
 
         <div className="hero-content-layer">
@@ -122,17 +144,9 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
             >
               {guestGreeting}
             </div>
-            <div className="hero-ornament-line">
-              <span />
-              <i>✦</i>
-              <span />
-            </div>
+            <div className="hero-ornament-line"><span /><i>✦</i><span /></div>
             <div className="hero-animated-date" aria-label="20.01.2027">
-              {DATE_CHARS.map((ch, idx) => (
-                <span key={idx} className="date-char">
-                  {ch}
-                </span>
-              ))}
+              {DATE_CHARS.map((ch, idx) => <span key={idx} className="date-char">{ch}</span>)}
             </div>
             <div className="hero-venue">NHÀ HÀNG TẤM PALACE</div>
           </div>
@@ -140,72 +154,52 @@ export default function EnvelopeHero({ table, guestGreeting, onAudioStart, onCom
           <div
             className="envelope-container"
             onClick={handleOpen}
-            role="button"
-            tabIndex={0}
+            role={isOpening ? undefined : "button"}
+            tabIndex={isOpening ? -1 : 0}
             onKeyDown={(e) => e.key === "Enter" && handleOpen()}
             aria-label="Mở thiệp mời Tất Niên 2026"
           >
-            <div ref={hintRef} className="tap-hint">
-              Chạm để mở thiệp
-            </div>
-
+            <div ref={hintRef} className="tap-hint">Chạm để mở thiệp</div>
             <div ref={envelopeRef} className="luxury-envelope">
               <div className="env-back-panel" />
-
               <div ref={flapRef} className="env-flap-wrap">
                 <svg viewBox="0 0 360 140" className="env-svg-full" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#264b99" />
-                      <stop offset="100%" stopColor="#142b61" />
+                      <stop offset="0%" stopColor="#264b99" /><stop offset="100%" stopColor="#142b61" />
                     </linearGradient>
                   </defs>
-                  <path
-                    d="M 2,2 L 358,2 L 180,134 Z"
-                    fill="url(#flapGrad)"
-                    stroke="#cda06e"
-                    strokeWidth="2.2"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M 2,2 L 358,2 L 180,134 Z" fill="url(#flapGrad)" stroke="#cda06e" strokeWidth="2.2" strokeLinejoin="round" />
                 </svg>
               </div>
 
-              <div ref={cardRef} className="env-card">
-                <EnvelopeInnerCard
-                  guestGreeting={guestGreeting}
-                  table={table}
-                  isRevealed={isOpening}
-                />
+              <div ref={maskRef} className="env-card-pocket-mask">
+                <div ref={cardRef} className={`env-invite-card${isExpanded ? " is-expanded" : ""}`}>
+                  <div className="env-invite-surface">
+                    <img src={coverImage} alt={`Thiệp mời ${guestGreeting} - Bàn ${table}`} className="standalone-cover-img" decoding="sync" loading="eager" draggable={false} />
+                    <div className="cover-qr-slot">
+                      <IkyQrCanvas value={qrUrl} size={360} marginModules={1.4} style={{ width: "100%", height: "100%", display: "block" }} />
+                    </div>
+                  </div>
+                  <button type="button" className="card-side-cue right" onClick={(e) => { e.stopPropagation(); finishToNext(); }}>
+                    <span className="cue-text">Vuốt hoặc bấm lật →</span>
+                    <StylizedArrow direction="right" />
+                  </button>
+                </div>
               </div>
 
               <div className="env-front-pocket">
                 <svg viewBox="0 0 360 240" className="env-svg-full" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="pocketGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#1f418a" />
-                      <stop offset="55%" stopColor="#152e66" />
-                      <stop offset="100%" stopColor="#0c1d45" />
+                      <stop offset="0%" stopColor="#1f418a" /><stop offset="55%" stopColor="#152e66" /><stop offset="100%" stopColor="#0c1d45" />
                     </linearGradient>
                   </defs>
-                  <path
-                    d="M 0,10 L 180,128 L 360,10 L 360,228 Q 360,240 348,240 L 12,240 Q 0,240 0,228 Z"
-                    fill="url(#pocketGrad)"
-                    stroke="#cda06e"
-                    strokeWidth="2.2"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M 0,236 L 142,104 M 360,236 L 218,104"
-                    stroke="#cda06e"
-                    strokeOpacity="0.3"
-                    strokeWidth="1.2"
-                  />
+                  <path d="M 0,10 L 180,128 L 360,10 L 360,228 Q 360,240 348,240 L 12,240 Q 0,240 0,228 Z" fill="url(#pocketGrad)" stroke="#cda06e" strokeWidth="2.2" strokeLinejoin="round" />
+                  <path d="M 0,236 L 142,104 M 360,236 L 218,104" stroke="#cda06e" strokeOpacity="0.3" strokeWidth="1.2" />
                 </svg>
               </div>
-
-              <div ref={sealRef} className="env-wax-seal">
-                <IkyLogoMark width={38} />
-              </div>
+              <div ref={sealRef} className="env-wax-seal"><IkyLogoMark width={38} /></div>
             </div>
           </div>
         </div>

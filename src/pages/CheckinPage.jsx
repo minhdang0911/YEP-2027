@@ -30,7 +30,8 @@ export default function CheckinPage() {
 
   const guestId = matchedGuest ? matchedGuest.id : table === "KA" ? "kien-an" : "lipers";
   const coverImage = `/covers/${guestId}.webp`;
-  const thanksImage = `/thanks/${guestId}.webp`;
+  const thanksImage = "/thanks/common.webp";
+  const hasEmbeddedQr = matchedGuest ? Boolean(matchedGuest.hasEmbeddedQr) : true;
 
   const qrUrl =
     typeof window !== "undefined" ? window.location.href : `/checkin?table=${table}`;
@@ -118,6 +119,7 @@ export default function CheckinPage() {
           guestGreeting={guestGreeting}
           coverImage={coverImage}
           qrUrl={qrUrl}
+          hasEmbeddedQr={hasEmbeddedQr}
           onAudioStart={ensureAudio}
           onComplete={() => setPhase("book")}
         />
@@ -130,6 +132,7 @@ export default function CheckinPage() {
           coverImage={coverImage}
           thanksImage={thanksImage}
           qrUrl={qrUrl}
+          hasEmbeddedQr={hasEmbeddedQr}
         />
       )}
     </div>

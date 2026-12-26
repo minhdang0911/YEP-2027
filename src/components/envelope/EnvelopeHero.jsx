@@ -20,6 +20,7 @@ export default function EnvelopeHero({
   guestGreeting,
   coverImage,
   qrUrl,
+  hasEmbeddedQr = false,
   onAudioStart,
   onComplete,
 }) {
@@ -207,9 +208,11 @@ export default function EnvelopeHero({
                 <div ref={cardRef} className={`env-invite-card${isExpanded ? " is-expanded" : ""}`}>
                   <div className="env-invite-surface">
                     <img src={coverImage} alt={`Thiệp mời ${guestGreeting} - Bàn ${table}`} className="standalone-cover-img" decoding="sync" loading="eager" draggable={false} />
-                    <div className="cover-qr-slot">
-                      <IkyQrCanvas value={qrUrl} size={360} marginModules={1.4} style={{ width: "100%", height: "100%", display: "block" }} />
-                    </div>
+                    {!hasEmbeddedQr && (
+                      <div className="cover-qr-slot">
+                        <IkyQrCanvas value={qrUrl} size={360} marginModules={1.4} style={{ width: "100%", height: "100%", display: "block" }} />
+                      </div>
+                    )}
                   </div>
                   {isExpanded && (
                     <button type="button" className="card-side-cue right" onClick={(e) => { e.stopPropagation(); finishToNext(); }}>

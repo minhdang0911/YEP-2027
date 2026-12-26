@@ -4,7 +4,7 @@ import { renderIkyQrToCanvas } from "./renderIkyQr";
  * Composite the guest invitation cover image with a crisp QR code
  * into a single downloadable PNG file.
  */
-export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, filename }) {
+export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, hasEmbeddedQr = false, filename }) {
   if ((!qrValue && !qrCanvas) || !coverSrc) return;
 
   const coverImg = await new Promise((resolve, reject) => {
@@ -31,25 +31,27 @@ export async function downloadInvitationCard({ coverSrc, qrValue, qrCanvas, file
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(coverImg, 0, 0, w, h);
 
-  // Exact white QR slot matching Adobe 1796x2250 or legacy 1216x1528 cards
-  const slotX = Math.round(w * (isAdobeHiRes ? 0.5306 : 0.5288));
-  const slotY = Math.round(h * (isAdobeHiRes ? 0.8204 : 0.8174));
-  const slotW = Math.round(w * (isAdobeHiRes ? 0.1108 : 0.1094));
-  const slotH = Math.round(h * (isAdobeHiRes ? 0.0885 : 0.087));
+  if (!hasEmbeddedQr) {
+    // Exact white QR slot matching legacy 1796x2250 or 1216x1528 cards without baked QR
+    const slotX = Math.round(w * (isAdobeHiRes ? 0.5306 : 0.5288));
+    const slotY = Math.round(h * (isAdobeHiRes ? 0.8204 : 0.8174));
+    const slotW = Math.round(w * (isAdobeHiRes ? 0.1108 : 0.1094));
+    const slotH = Math.round(h * (isAdobeHiRes ? 0.0885 : 0.087));
 
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(slotX, slotY, slotW, slotH);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(slotX, slotY, slotW, slotH);
 
-  const qrSize = Math.min(slotW, slotH);
-  const qrX = slotX + Math.round((slotW - qrSize) / 2);
-  const qrY = slotY + Math.round((slotH - qrSize) / 2);
+    const qrSize = Math.min(slotW, slotH);
+    const qrX = slotX + Math.round((slotW - qrSize) / 2);
+    const qrY = slotY + Math.round((slotH - qrSize) / 2);
 
-  if (qrValue) {
-    const qrOffscreen = document.createElement("canvas");
-    renderIkyQrToCanvas(qrOffscreen, qrValue, qrSize, { marginModules: 1.4 });
-    ctx.drawImage(qrOffscreen, qrX, qrY, qrSize, qrSize);
-  } else {
-    ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+    if (qrValue) {
+      const qrOffscreen = document.createElement("canvas");
+      renderIkyQrToCanvas(qrOffscreen, qrValue, qrSize, { marginModules: 1.4 });
+      ctx.drawImage(qrOffscreen, qrX, qrY, qrSize, qrSize);
+    } else {
+      ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+    }
   }
 
   const link = document.createElement("a");

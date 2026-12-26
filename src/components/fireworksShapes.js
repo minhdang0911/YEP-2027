@@ -1,4 +1,6 @@
 import ikyLogoUrl from "../assets/iky-logo-transparent.png";
+import { getLandmarkPoints, getSloganWordPoints, getThankYouPoints, getYear2027Points } from "./fireworksLandmarks";
+import { detonateZ121Shell } from "./fireworksZ121";
 
 const WILLOW_COLORS = ["#fff4c2", "#ffd56b", "#f5a623", "#fde68a"];
 const PALETTES = [
@@ -12,7 +14,6 @@ const IKY_BRAND_SPARKS = ["#22b0ec", "#7c3aed", "#e11d8a", "#ffd56b", "#ffffff"]
 
 let ikyImg = null;
 let cachedIkyPoints = null;
-let cachedThankYouPoints = null;
 
 function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -66,31 +67,6 @@ function makeSpark(opts) {
   return { drag: 0.96, gravity: 0.05, alpha: 1, decay: 0.012, size: 1.8, twinkle: false, holdFrames: 0, split: false, phase: Math.random() * Math.PI * 2, ...opts };
 }
 
-function getThankYouPoints() {
-  if (cachedThankYouPoints) return cachedThankYouPoints;
-  if (typeof document === "undefined") return [];
-  const W = 192, H = 86;
-  const canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = "800 32px Montserrat, Arial, sans-serif"; ctx.fillText("THANK", W / 2, 24);
-  ctx.font = "800 34px Montserrat, Arial, sans-serif"; ctx.fillText("YOU", W / 2, 60);
-
-  const img = ctx.getImageData(0, 0, W, H).data;
-  const pts = [];
-  for (let y = 2; y < H - 2; y += 2) {
-    for (let x = 2; x < W - 2; x += 2) {
-      if (img[(y * W + x) * 4 + 3] < 140 || Math.random() > 0.86) continue;
-      const jx = x + (Math.random() - 0.5) * 1.9, jy = y + (Math.random() - 0.5) * 1.9;
-      const color = y < 42 ? (x % 4 === 0 ? "#fff4c2" : "#ffd56b") : (x % 4 === 0 ? "#fde68a" : "#ffffff");
-      pts.push({ nx: (jx - W / 2) / (W / 2), ny: (jy - H / 2) / (W / 2), color });
-    }
-  }
-  cachedThankYouPoints = pts;
-  return pts;
-}
-
 function emitShapedBurst(state, rocket, w, h, pts, { halfW, haloColors, sizeFn, holdFn }) {
   state.blooms.push({ x: rocket.x, y: rocket.y, r: halfW * 1.15, color: "#ffd56b", alpha: 0.55 });
   for (let i = 0; i < 32; i++) {
@@ -115,14 +91,39 @@ function emitShapedBurst(state, rocket, w, h, pts, { halfW, haloColors, sizeFn, 
   }
 }
 
-export function detonateTextShell(state, rocket, w, h) {
-  const pts = getThankYouPoints();
+export function detonateLandmarkShell(state, rocket, w, h, key) {
+  const pts = getLandmarkPoints(key);
   if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
   emitShapedBurst(state, rocket, w, h, pts, {
-    halfW: Math.min(142, Math.max(88, Math.min(w, h) * 0.17)),
-    haloColors: ["#ffd56b", "#ff85a1"],
-    sizeFn: () => 1.38,
+    halfW: Math.min(138, Math.max(82, Math.min(w, h) * 0.165)),
+    haloColors: ["#ffd56b", "#38bdf8", "#ff85a1"],
+    sizeFn: () => 1.42,
+    holdFn: () => 52,
+  });
+}
+
+export function detonateYearShell(state, rocket, w, h) {
+  const pts = getYear2027Points();
+  if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
+  emitShapedBurst(state, rocket, w, h, pts, {
+    halfW: Math.min(136, Math.max(80, Math.min(w, h) * 0.16)),
+    haloColors: ["#ffd56b", "#fff4c2"],
+    sizeFn: () => 1.45,
     holdFn: () => 46,
+  });
+}
+
+export function detonateTextShell(state, rocket, w, h) {
+  const isWord = rocket.style.startsWith("word:");
+  const [, word, col, holdStr] = isWord ? rocket.style.split(":") : [];
+  const pts = isWord ? getSloganWordPoints(word, col) : getThankYouPoints();
+  if (!pts.length) { detonateStandardShell(state, rocket, w, h); return; }
+  const halfW = isWord ? Math.min(108, Math.max(58, Math.min(w, h) * 0.125)) : Math.min(142, Math.max(88, Math.min(w, h) * 0.17));
+  emitShapedBurst(state, rocket, w, h, pts, {
+    halfW,
+    haloColors: isWord ? [col, "#ffffff", "#ffd56b"] : ["#ffd56b", "#ff85a1"],
+    sizeFn: () => (isWord ? 1.48 : 1.38),
+    holdFn: () => (isWord ? Number(holdStr) || 54 : 46),
   });
 }
 
@@ -153,6 +154,8 @@ export function detonateStandardShell(state, rocket, w, h) {
   const pal = pick(PALETTES);
   const style = rocket.style;
   state.blooms.push({ x: rocket.x, y: rocket.y, r: 90 * scale, color: pal[0], alpha: 0.72 });
+
+  if (detonateZ121Shell(state, rocket, scale, pal, makeSpark)) return;
 
   if (style === "willow" || style === "goldRain") {
     const count = style === "goldRain" ? 115 : 88;

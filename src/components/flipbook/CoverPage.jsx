@@ -8,7 +8,7 @@ import FireworksCanvas from "../FireworksCanvas";
 import StylizedArrow from "./StylizedArrow";
 import "./BackCoverEffects.css";
 
-export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onNext }) {
+export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, hasEmbeddedQr = false, onNext }) {
   return (
     <div className="standalone-cover-stage gala-card-stage">
       <picture className="hero-frame-picture" aria-hidden="true">
@@ -32,14 +32,16 @@ export default function CoverPage({ table, guestGreeting, coverImage, qrUrl, onN
             draggable={false}
           />
 
-          <div className="cover-qr-slot">
-            <IkyQrCanvas
-              value={qrUrl}
-              size={360}
-              marginModules={1.4}
-              style={{ width: "100%", height: "100%", display: "block" }}
-            />
-          </div>
+          {!hasEmbeddedQr && (
+            <div className="cover-qr-slot">
+              <IkyQrCanvas
+                value={qrUrl}
+                size={360}
+                marginModules={1.4}
+                style={{ width: "100%", height: "100%", display: "block" }}
+              />
+            </div>
+          )}
           <div className="gala-card-shimmer" aria-hidden="true" />
         </div>
 

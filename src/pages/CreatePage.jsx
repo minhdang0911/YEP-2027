@@ -76,6 +76,7 @@ export default function CreatePage() {
         coverSrc: `/covers/${selectedGuest.id}.webp`,
         qrValue: fullUrl,
         qrCanvas: canvas,
+        hasEmbeddedQr: Boolean(selectedGuest.hasEmbeddedQr),
         filename: `Thiep-${table}-${selectedGuest.id}.png`,
       });
     } finally {

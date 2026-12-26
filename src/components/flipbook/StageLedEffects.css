@@ -1,0 +1,97 @@
+/* ================= ĐÈN RỌI SÂN KHẤU (SPOTLIGHT BEAMS) ================= */
+.stage-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-spot-beam {
+  position: absolute;
+  top: 2.5%;
+  width: 14%;
+  height: 23.5%;
+  transform-origin: 50% 96%;
+  mix-blend-mode: screen;
+  clip-path: polygon(43% 98%, 57% 98%, 96% 0%, 4% 0%);
+  filter: blur(5px);
+}
+
+.stage-spot-beam.left {
+  left: 28.5%;
+  background: linear-gradient(to top, rgba(253, 224, 120, 0.48) 0%, rgba(251, 191, 36, 0.16) 58%, transparent 100%);
+  animation: spotSweepLeft 6.4s ease-in-out infinite;
+}
+
+.stage-spot-beam.right {
+  left: 55.8%;
+  background: linear-gradient(to top, rgba(96, 165, 250, 0.48) 0%, rgba(56, 189, 248, 0.16) 58%, transparent 100%);
+  animation: spotSweepRight 6.4s ease-in-out infinite;
+}
+
+@media (orientation: portrait) {
+  .stage-spot-beam.left { left: 29.8%; }
+  .stage-spot-beam.right { left: 57.8%; }
+}
+
+@keyframes spotSweepLeft {
+  0%, 100% { transform: rotate(10deg); opacity: 0.72; }
+  50% { transform: rotate(22deg); opacity: 0.96; }
+}
+
+@keyframes spotSweepRight {
+  0%, 100% { transform: rotate(-10deg); opacity: 0.72; }
+  50% { transform: rotate(-22deg); opacity: 0.96; }
+}
+
+/* ================= HIỆU ỨNG MÀN HÌNH LED SÂN KHẤU ================= */
+.stage-led-overlay.led-live {
+  animation: ledBacklightPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes ledBacklightPulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(245, 212, 135, 0.42), 0 0 32px rgba(220, 38, 38, 0.28); }
+  50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.68), 0 0 44px rgba(239, 68, 68, 0.42); }
+}
+
+.led-pixel-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.32) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+  opacity: 0.42;
+}
+
+.led-year-shine {
+  background: linear-gradient(110deg, #fff6cc 22%, #ffffff 48%, #fde047 54%, #fff6cc 78%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 0 rgba(55, 4, 8, 0.95)) drop-shadow(0 2px 6px rgba(35, 2, 6, 0.85));
+  animation: ledYearSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes ledYearSweep {
+  0%, 35% { background-position: 100% 0; }
+  75%, 100% { background-position: 0% 0; }
+}
+
+.led-sweep-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 248, 210, 0.18) 49%, rgba(255, 255, 255, 0.22) 51%, transparent 66%);
+  transform: translateX(-125%);
+  animation: ledGlassSheen 5.5s ease-in-out infinite;
+}
+
+@keyframes ledGlassSheen {
+  0%, 58% { transform: translateX(-125%); }
+  100% { transform: translateX(125%); }
+}

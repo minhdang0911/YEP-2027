@@ -5,6 +5,7 @@ export const GUEST_LIST = [
     coverTitle: "AVNET ASIA PTE. LTD.",
     greeting: "AVNET ASIA PTE. LTD.",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "wt-micro",
@@ -12,6 +13,7 @@ export const GUEST_LIST = [
     coverTitle: "WT MICROELECTRONICS SINGAPORE PTE. LTD.",
     greeting: "WT MICROELECTRONICS SINGAPORE PTE. LTD.",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "quiksol",
@@ -19,6 +21,7 @@ export const GUEST_LIST = [
     coverTitle: "QUIKSOL INT’L COMPONENTS PTE. LTD.",
     greeting: "QUIKSOL INT’L COMPONENTS PTE. LTD.",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "macnica",
@@ -26,6 +29,7 @@ export const GUEST_LIST = [
     coverTitle: "Macnica Cytech Pte. Ltd.",
     greeting: "Macnica Cytech Pte. Ltd.",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "lipers",
@@ -33,6 +37,7 @@ export const GUEST_LIST = [
     coverTitle: "LIPERS ENTERPRISE CO., LTD.",
     greeting: "LIPERS ENTERPRISE CO., LTD.",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "cytech",
@@ -40,6 +45,7 @@ export const GUEST_LIST = [
     coverTitle: "Cytech Systems Limited",
     greeting: "Cytech Systems Limited",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "epi",
@@ -47,6 +53,7 @@ export const GUEST_LIST = [
     coverTitle: "CÔNG TY CỔ PHẦN TẬP ĐOÀN CÔNG NGHỆ EPI",
     greeting: "CÔNG TY CỔ PHẦN TẬP ĐOÀN CÔNG NGHỆ EPI",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "hung-yih",
@@ -54,6 +61,7 @@ export const GUEST_LIST = [
     coverTitle: "CÔNG TY TNHH CÔNG NGHIỆP HUNG YIH",
     greeting: "CÔNG TY TNHH CÔNG NGHIỆP HUNG YIH",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "tkt",
@@ -68,6 +76,7 @@ export const GUEST_LIST = [
     coverTitle: "CÔNG TY CỔ PHẦN KHUÔN MẪU KIẾN AN",
     greeting: "CÔNG TY CỔ PHẦN KHUÔN MẪU KIẾN AN",
     defaultTable: "KA",
+    hasEmbeddedQr: true,
   },
   {
     id: "tan-tien-box",
@@ -75,6 +84,7 @@ export const GUEST_LIST = [
     coverTitle: "CÔNG TY TNHH SẢN XUẤT – THƯƠNG MẠI TÂN TIẾN BOX",
     greeting: "CÔNG TY TNHH SẢN XUẤT – THƯƠNG MẠI TÂN TIẾN BOX",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
   {
     id: "tan-phat",
@@ -89,6 +99,7 @@ export const GUEST_LIST = [
     coverTitle: "Anh Phước",
     greeting: "Anh Phước",
     defaultTable: "KM",
+    hasEmbeddedQr: true,
   },
 ];
 
